@@ -118,7 +118,6 @@
       transform: rotate(180deg);
     }
 
-    /* 첨부 이미지와 동일한 드롭다운 팝업 */
     .search-dropdown-menu {
       display: none;
       position: absolute;
@@ -448,27 +447,10 @@
       cursor: grab;
     }
 
-    .hero-carousel-wrap:active {
-      cursor: grabbing;
-    }
-
-    .hero-track {
-      display: flex;
-      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
-      will-change: transform;
-    }
-
-    .hero-slide-page {
-      min-width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .home-hero-card {
-      height: 300px;
-      border-radius: 16px;
-    }
+    .hero-carousel-wrap:active { cursor: grabbing; }
+    .hero-track { display: flex; transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1); will-change: transform; }
+    .hero-slide-page { min-width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .home-hero-card { height: 300px; border-radius: 16px; }
 
     .carousel-arrow {
       position: absolute;
@@ -491,13 +473,7 @@
     .carousel-arrow:hover { background: #fff; color: #111; }
     .carousel-arrow.prev { left: 12px; }
     .carousel-arrow.next { right: 12px; }
-
-    .hero-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 12px;
-    }
+    .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
 
     .license-table {
       display: grid;
@@ -549,15 +525,7 @@
     .new-update-carousel { overflow: hidden; position: relative; cursor: grab; }
     .new-update-carousel:active { cursor: grabbing; }
     .new-update-track { display: flex; transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1); }
-
-    .new-update-page {
-      min-width: 100%;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
-      grid-template-rows: repeat(2, 162px);
-      gap: 14px;
-    }
-
+    .new-update-page { min-width: 100%; display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: repeat(2, 162px); gap: 14px; }
     .new-update-tall { grid-row: 1 / 3; }
 
     .dots-indicator { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 16px; }
@@ -585,7 +553,7 @@
     .free-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
     .free-card { aspect-ratio: 1 / 1; }
 
-    /* ==================== 검색결과 레이아웃 ==================== */
+    /* ==================== 1) 기본 검색결과 뷰 ==================== */
     .main-layout { display: none; max-width: 1600px; margin: 0 auto; min-height: calc(100vh - 137px); position: relative; }
     .sidebar { width: 210px; flex-shrink: 0; border-right: 1px solid #eceef1; padding: 22px 16px; background-color: #fff; transition: width 0.2s ease, padding 0.2s ease, opacity 0.2s ease; overflow: hidden; }
     .sidebar.collapsed { width: 0; padding: 0; border-right: none; opacity: 0; }
@@ -641,7 +609,7 @@
     .cards-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
     .card { aspect-ratio: 1 / 1; cursor: pointer; }
 
-    /* ==================== 업데이트 페이지 전용 뷰 ==================== */
+    /* ==================== 2) 업데이트 / 큐레이션 페이지 뷰 ==================== */
     .update-view { display: none; width: 100%; max-width: 1600px; margin: 0 auto; padding: 28px 24px 60px; }
     .update-top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-bottom: 28px; flex-wrap: wrap; }
     .update-left-head { flex: 1; min-width: 480px; }
@@ -673,6 +641,154 @@
     .update-sub { font-size: 11.5px; color: #6b7280; }
     .copy-icon-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e5e7eb; background: #f9fafb; color: #6b7280; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
+    /* ==================== 3) 큐레이션 전용 페이지 뷰 (첨부 이미지 스타일) ==================== */
+    .curation-view {
+      display: none;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 54px 24px 96px;
+    }
+
+    .curation-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .curation-title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .curation-subtitle {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .curation-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .curation-tab-btn {
+      min-width: 280px;
+      height: 50px;
+      border-radius: 999px;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      transition: border-color 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+
+    .curation-tab-btn.active {
+      border-color: #111;
+      color: #111;
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.06);
+    }
+
+    .curation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 34px 24px;
+    }
+
+    .curation-card {
+      cursor: pointer;
+    }
+
+    .curation-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 14px;
+    }
+
+    .curation-card:hover .curation-thumb {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+    }
+
+    .curation-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: #facc15;
+      color: #111827;
+    }
+
+    .curation-thumb-title {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .curation-thumb-sub {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(15, 23, 42, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .curation-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .curation-series {
+      font-size: 12.5px;
+      color: #6b7280;
+    }
+
+    .curation-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 500;
+    }
+
+    .curation-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media (max-width: 1100px) {
       .license-table { grid-template-columns: repeat(3, 1fr); }
       .benefit-strip { grid-template-columns: repeat(2, 1fr); }
@@ -680,6 +796,7 @@
       .new-update-tall { grid-row: auto; }
       .rec-best-grid { grid-template-columns: 1fr; }
       .free-grid { grid-template-columns: repeat(3, 1fr); }
+      .curation-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 960px) {
@@ -687,6 +804,11 @@
       .hero-slide-page { grid-template-columns: 1fr; }
       .cards-grid.cols-5, .cards-grid.cols-4, .update-grid { grid-template-columns: repeat(3, 1fr); }
       .gnb-list { gap: 18px; }
+    }
+
+    @media (max-width: 640px) {
+      .curation-grid { grid-template-columns: 1fr; }
+      .curation-tab-btn { min-width: 100%; }
     }
   </style>
 </head>
@@ -700,7 +822,6 @@
           <img src="https://www.iclickart.co.kr/resource/images/main/renewal/2024/logo.png" alt="iclickart" />
         </a>
 
-        <!-- 첨부 이미지와 동일한 검색창 + 커스텀 체크박스 드롭다운 -->
         <div class="search-bar">
           <div class="search-dropdown-wrap" id="searchDropdownWrap">
             <button type="button" class="search-dropdown-trigger" id="searchDropdownTrigger">
@@ -724,8 +845,8 @@
                 <label class="search-check-item"><input type="checkbox" value="포토" /> 포토</label>
                 <label class="search-check-item"><input type="checkbox" value="편집·CG" /> 편집·CG</label>
                 <label class="search-check-item"><input type="checkbox" value="템플릿" /> 템플릿</label>
-                <div class="search-check-divider"></div>
                 <label class="search-check-item"><input type="checkbox" value="영상" /> 영상</label>
+                <div class="search-check-divider"></div>
                 <label class="search-check-item"><input type="checkbox" value="폰트" /> 폰트</label>
                 <label class="search-check-item"><input type="checkbox" value="음원" /> 음원</label>
               </div>
@@ -755,10 +876,6 @@
         <ul class="gnb-list">
           <li class="gnb-item">
             <a href="#" class="gnb-link" data-menu="업데이트" data-view="update">업데이트 <span class="badge-new">N</span></a>
-            <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="업데이트" data-sub="업데이트" data-view="update">업데이트</a></li>
-              <li><a href="#" data-menu="업데이트" data-sub="큐레이션" data-view="update">큐레이션</a></li>
-            </ul>
           </li>
 
           <li class="gnb-divider" aria-hidden="true"></li>
@@ -838,20 +955,11 @@
             <a href="#" class="gnb-link" data-menu="무료콘텐츠" data-view="search">무료콘텐츠</a>
             <ul class="gnb-dropdown">
               <li><a href="#" data-menu="무료콘텐츠" data-sub="무료이미지" data-view="search">무료이미지</a></li>
+              <li><a href="#" data-menu="큐레이션" data-sub="큐레이션" data-view="curation">큐레이션</a></li>
               <li><a href="#" data-menu="무료콘텐츠" data-sub="무료ppt" data-view="search">무료ppt</a></li>
               <li><a href="#" data-menu="무료콘텐츠" data-sub="무료폰트" data-view="search">무료폰트</a></li>
               <li><a href="#" data-menu="무료콘텐츠" data-sub="월페이퍼" data-view="search">월페이퍼</a></li>
               <li><a href="#" data-menu="무료콘텐츠" data-sub="한국관광공사" data-view="search">한국관광공사</a></li>
-            </ul>
-          </li>
-
-          <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="서비스콘텐츠" data-view="search">서비스콘텐츠</a>
-            <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="서비스콘텐츠" data-sub="의료성형뷰티" data-view="search">의료성형뷰티</a></li>
-              <li><a href="#" data-menu="서비스콘텐츠" data-sub="스쿨팩콘텐츠" data-view="search">스쿨팩콘텐츠</a></li>
-              <li><a href="#" data-menu="서비스콘텐츠" data-sub="기독교콘텐츠" data-view="search">기독교콘텐츠</a></li>
-              <li><a href="#" data-menu="서비스콘텐츠" data-sub="폰트서비스" data-view="search">폰트서비스</a></li>
             </ul>
           </li>
         </ul>
@@ -866,73 +974,19 @@
         <button type="button" class="carousel-arrow prev" id="heroPrevBtn" aria-label="이전 배너">‹</button>
         <div class="hero-track" id="heroTrack">
           <div class="hero-slide-page">
-            <div class="home-hero-card">
-              <div class="sample-box">
-                <span class="sample-tag">TEMPLATE BANNER</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 01</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span>
-              </div>
-            </div>
-            <div class="home-hero-card">
-              <div class="sample-box">
-                <span class="sample-tag">EDITORIAL BANNER</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 02</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span>
-              </div>
-            </div>
-            <div class="home-hero-card">
-              <div class="sample-box">
-                <span class="sample-tag">ILLUSTRATION BANNER</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 03</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span>
-              </div>
-            </div>
+            <div class="home-hero-card"><div class="sample-box"><span class="sample-tag">TEMPLATE BANNER</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 01</strong><span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span></div></div>
+            <div class="home-hero-card"><div class="sample-box"><span class="sample-tag">EDITORIAL BANNER</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 02</strong><span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span></div></div>
+            <div class="home-hero-card"><div class="sample-box"><span class="sample-tag">ILLUSTRATION BANNER</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 03</strong><span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span></div></div>
           </div>
           <div class="hero-slide-page">
-            <div class="home-hero-card">
-              <div class="sample-box" style="background:#f0f7ff;">
-                <span class="sample-tag">AI CONTENTS</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 04</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span>
-              </div>
-            </div>
-            <div class="home-hero-card">
-              <div class="sample-box" style="background:#f0f7ff;">
-                <span class="sample-tag">MOTION VIDEO</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 05</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span>
-              </div>
-            </div>
-            <div class="home-hero-card">
-              <div class="sample-box" style="background:#f0f7ff;">
-                <span class="sample-tag">FONT PACKAGE</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 06</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span>
-              </div>
-            </div>
+            <div class="home-hero-card"><div class="sample-box" style="background:#f0f7ff;"><span class="sample-tag">AI CONTENTS</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 04</strong><span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span></div></div>
+            <div class="home-hero-card"><div class="sample-box" style="background:#f0f7ff;"><span class="sample-tag">MOTION VIDEO</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 05</strong><span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span></div></div>
+            <div class="home-hero-card"><div class="sample-box" style="background:#f0f7ff;"><span class="sample-tag">FONT PACKAGE</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 06</strong><span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span></div></div>
           </div>
           <div class="hero-slide-page">
-            <div class="home-hero-card">
-              <div class="sample-box" style="background:#fef6f8;">
-                <span class="sample-tag">SEASON SPECIAL</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 07</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span>
-              </div>
-            </div>
-            <div class="home-hero-card">
-              <div class="sample-box" style="background:#fef6f8;">
-                <span class="sample-tag">CHARACTER SET</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 08</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span>
-              </div>
-            </div>
-            <div class="home-hero-card">
-              <div class="sample-box" style="background:#fef6f8;">
-                <span class="sample-tag">3D ICON PACK</span>
-                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 09</strong>
-                <span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span>
-              </div>
-            </div>
+            <div class="home-hero-card"><div class="sample-box" style="background:#fef6f8;"><span class="sample-tag">SEASON SPECIAL</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 07</strong><span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span></div></div>
+            <div class="home-hero-card"><div class="sample-box" style="background:#fef6f8;"><span class="sample-tag">CHARACTER SET</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 08</strong><span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span></div></div>
+            <div class="home-hero-card"><div class="sample-box" style="background:#fef6f8;"><span class="sample-tag">3D ICON PACK</span><strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 09</strong><span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span></div></div>
           </div>
         </div>
         <button type="button" class="carousel-arrow next" id="heroNextBtn" aria-label="다음 배너">›</button>
@@ -985,22 +1039,14 @@
     <section class="home-section rec-best-grid">
       <div>
         <h2 class="home-section-title">추천 콘텐츠</h2>
-        <div class="rec-main-card">
-          <div class="sample-box">
-            <span class="sample-tag">FEATURED CONTENT</span>
-            <strong style="font-size:15px; color:#1e293b;">추천 콘텐츠 메인 예시</strong>
-          </div>
-        </div>
+        <div class="rec-main-card"><div class="sample-box"><span class="sample-tag">FEATURED CONTENT</span><strong style="font-size:15px; color:#1e293b;">추천 콘텐츠 메인 예시</strong></div></div>
         <div class="rec-sub-grid" id="recSubGrid"></div>
       </div>
 
       <div>
         <div class="best-head">
           <h2 class="home-section-title">베스트 테마</h2>
-          <div style="display:flex; gap:4px;">
-            <span class="dot-bar"></span>
-            <span class="dot-bar active"></span>
-          </div>
+          <div style="display:flex; gap:4px;"><span class="dot-bar"></span><span class="dot-bar active"></span></div>
         </div>
         <div class="best-grid" id="bestThemeGrid"></div>
       </div>
@@ -1045,69 +1091,30 @@
         <div class="lnb-cat-title">카테고리</div>
         <div class="cat-list">
           <div class="cat-group">
-            <button type="button" class="cat-btn">
-              <span>미리보기</span>
-              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <ul class="cat-sub-list">
-              <li class="cat-sub-item">세부 카테고리 1</li>
-              <li class="cat-sub-item">세부 카테고리 2</li>
-              <li class="cat-sub-item">세부 카테고리 3</li>
-            </ul>
+            <button type="button" class="cat-btn"><span>미리보기</span><svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <ul class="cat-sub-list"><li class="cat-sub-item">세부 카테고리 1</li><li class="cat-sub-item">세부 카테고리 2</li><li class="cat-sub-item">세부 카테고리 3</li></ul>
           </div>
-
           <div class="cat-group">
-            <button type="button" class="cat-btn">
-              <span>미리보기</span>
-              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <ul class="cat-sub-list">
-              <li class="cat-sub-item">세부 카테고리 1</li>
-              <li class="cat-sub-item">세부 카테고리 2</li>
-            </ul>
+            <button type="button" class="cat-btn"><span>미리보기</span><svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <ul class="cat-sub-list"><li class="cat-sub-item">세부 카테고리 1</li><li class="cat-sub-item">세부 카테고리 2</li></ul>
           </div>
-
           <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
           <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
           <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
-
           <div class="cat-group">
-            <button type="button" class="cat-btn">
-              <span>미리보기</span>
-              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <ul class="cat-sub-list">
-              <li class="cat-sub-item">세부 카테고리 1</li>
-              <li class="cat-sub-item">세부 카테고리 2</li>
-              <li class="cat-sub-item">세부 카테고리 3</li>
-              <li class="cat-sub-item">세부 카테고리 4</li>
-            </ul>
+            <button type="button" class="cat-btn"><span>미리보기</span><svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <ul class="cat-sub-list"><li class="cat-sub-item">세부 카테고리 1</li><li class="cat-sub-item">세부 카테고리 2</li><li class="cat-sub-item">세부 카테고리 3</li><li class="cat-sub-item">세부 카테고리 4</li></ul>
           </div>
-
           <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
           <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
           <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
-
           <div class="cat-group">
-            <button type="button" class="cat-btn">
-              <span>미리보기</span>
-              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <ul class="cat-sub-list">
-              <li class="cat-sub-item">세부 카테고리 1</li>
-              <li class="cat-sub-item">세부 카테고리 2</li>
-            </ul>
+            <button type="button" class="cat-btn"><span>미리보기</span><svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <ul class="cat-sub-list"><li class="cat-sub-item">세부 카테고리 1</li><li class="cat-sub-item">세부 카테고리 2</li></ul>
           </div>
-
           <div class="cat-group">
-            <button type="button" class="cat-btn">
-              <span>미리보기</span>
-              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <ul class="cat-sub-list">
-              <li class="cat-sub-item">세부 카테고리 1</li>
-              <li class="cat-sub-item">세부 카테고리 2</li>
-            </ul>
+            <button type="button" class="cat-btn"><span>미리보기</span><svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <ul class="cat-sub-list"><li class="cat-sub-item">세부 카테고리 1</li><li class="cat-sub-item">세부 카테고리 2</li></ul>
           </div>
         </div>
       </div>
@@ -1116,18 +1123,9 @@
     <main class="content-area">
       <div class="result-header">
         <button type="button" class="lnb-toggle-btn" id="lnbToggleBtn" title="사이드바 접기/펼치기" aria-label="사이드바 토글">
-          <svg id="lnbIconOpen" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-            <line x1="9" y1="4" x2="9" y2="20"></line>
-            <polyline points="15 10 13 12 15 14"></polyline>
-          </svg>
-          <svg id="lnbIconClosed" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-            <line x1="9" y1="4" x2="9" y2="20"></line>
-            <polyline points="13 10 15 12 13 14"></polyline>
-          </svg>
+          <svg id="lnbIconOpen" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><line x1="9" y1="4" x2="9" y2="20"></line><polyline points="15 10 13 12 15 14"></polyline></svg>
+          <svg id="lnbIconClosed" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><line x1="9" y1="4" x2="9" y2="20"></line><polyline points="13 10 15 12 13 14"></polyline></svg>
         </button>
-
         <h1 class="result-title" id="resultTitle">[일러스트] 검색결과 <span>일러스트</span></h1>
         <span class="result-count">(총 0컷)</span>
       </div>
@@ -1161,7 +1159,7 @@
     </main>
   </div>
 
-  <!-- ==================== 2) 업데이트 / 큐레이션 페이지 뷰 ==================== -->
+  <!-- ==================== 2) 업데이트 페이지 뷰 ==================== -->
   <section class="update-view" id="updateView">
     <div class="update-top-bar">
       <div class="update-left-head">
@@ -1207,12 +1205,31 @@
     </div>
   </section>
 
+  <!-- ==================== 3) 큐레이션 전용 페이지 뷰 ==================== -->
+  <section class="curation-view" id="curationView">
+    <div class="curation-header">
+      <h1 class="curation-title">CURATION</h1>
+      <p class="curation-subtitle">아이클릭아트가 제공하는 맞춤형 이미지 큐레이션의 세계로 초대합니다.</p>
+    </div>
+
+    <div class="curation-tabs" role="tablist" aria-label="큐레이션 분류">
+      <button type="button" class="curation-tab-btn" id="tabIcCollection" data-tab="ic" role="tab" aria-selected="false">IC COLLECTION</button>
+      <button type="button" class="curation-tab-btn active" id="tabEditorPick" data-tab="editor" role="tab" aria-selected="true">EDITOR'S PICK</button>
+    </div>
+
+    <div class="curation-grid" id="curationGrid"></div>
+  </section>
+
+  <div class="curation-toast" id="curationToast"></div>
+
   <script>
     const homeView = document.getElementById('homeView');
     const searchView = document.getElementById('searchView');
     const updateView = document.getElementById('updateView');
+    const curationView = document.getElementById('curationView');
     const cardsGrid = document.getElementById('cardsGrid');
     const updateGrid = document.getElementById('updateGrid');
+    const curationGrid = document.getElementById('curationGrid');
     const lnbToggleBtn = document.getElementById('lnbToggleBtn');
     const mainSidebar = document.getElementById('mainSidebar');
     const lnbIconOpen = document.getElementById('lnbIconOpen');
@@ -1437,15 +1454,91 @@
       `).join('');
     }
 
+    /* ==================== 큐레이션 데이터 & 렌더 ==================== */
+    const curationData = {
+      editor: [
+        { title: '해외이미지 Collection 10th', series: "Editor's Pick Series 41", badge: '10TH', label: 'Collection', sub: 'OVERSEAS IMAGE', bg: 'linear-gradient(135deg, #a3b82a, #6d8213)' },
+        { title: '해외이미지 Collection 9TH', series: "Editor's Pick Series 40", badge: '9TH', label: 'COLLECTION', sub: 'Overseas image', bg: 'linear-gradient(135deg, #f3a8c8, #9bb2e8)' },
+        { title: '해외이미지 Collection 8TH', series: "Editor's Pick Series 39", badge: '8TH', label: 'COLLECTION', sub: 'Artist collection', bg: 'linear-gradient(135deg, #f2d5c4, #c59b7d)' },
+        { title: '해외이미지 Collection 7TH', series: "Editor's Pick Series 38", badge: '7TH', label: 'COLLECTION', sub: '해외이미지', bg: 'linear-gradient(135deg, #3ea8cf, #267da3)' },
+        { title: '해외이미지 Collection 6th', series: "Editor's Pick Series 37", badge: '6TH', label: 'COLLECTION', sub: '해외이미지', bg: 'linear-gradient(135deg, #f4c8be, #e69d8e)' },
+        { title: '해외이미지 Collection 5th', series: "Editor's Pick Series 36", badge: '5TH', label: 'Collection', sub: '여름방학 특집', bg: 'linear-gradient(135deg, #1d70b8, #0c4a85)' },
+        { title: '해외이미지 Collection 4th', series: "Editor's Pick Series 35", badge: '4TH', label: 'Collection', sub: 'Summer Content', bg: 'linear-gradient(135deg, #ff9900, #ea580c)' },
+        { title: '해외이미지 Collection 3rd', series: "Editor's Pick Series 34", badge: '3RD', label: 'Collection', sub: 'Design & Pattern', bg: 'linear-gradient(135deg, #7c3aed, #4f46e5)' },
+        { title: '해외이미지 Collection 2nd', series: "Editor's Pick Series 33", badge: '2ND', label: 'Collection', sub: 'Foreign Image', bg: 'linear-gradient(135deg, #0f766e, #115e59)' },
+        { title: '해외이미지 Collection 1st', series: "Editor's Pick Series 32", badge: '1ST', label: 'COLLECTION', sub: 'First Edition', bg: 'linear-gradient(135deg, #eab308, #ca8a04)' },
+        { title: '어서오소 신축년 컬렉션', series: "Editor's Pick Series 31", badge: 'NEW', label: '2021 SPECIAL', sub: '시즌 일러스트', bg: 'linear-gradient(135deg, #14b8a6, #0d9488)' },
+        { title: 'Merry Christmas 컬렉션', series: "Editor's Pick Series 30", badge: 'WINTER', label: 'CHRISTMAS', sub: '홀리데이 테마', bg: 'linear-gradient(135deg, #be123c, #881337)' }
+      ],
+      ic: [
+        { title: 'IC 비즈니스 인포그래픽', series: 'IC Collection Vol. 18', badge: 'BUSINESS', label: 'INFOGRAPHIC', sub: '기획·제안서', bg: 'linear-gradient(135deg, #2563eb, #1d4ed8)' },
+        { title: 'IC 메디컬 & 헬스케어', series: 'IC Collection Vol. 17', badge: 'MEDICAL', label: 'HEALTHCARE', sub: '병원·제약', bg: 'linear-gradient(135deg, #0891b2, #0e7490)' },
+        { title: 'IC 에듀케이션 키트', series: 'IC Collection Vol. 16', badge: 'EDU', label: 'LEARNING', sub: '학교·이러닝', bg: 'linear-gradient(135deg, #4f46e5, #3730a3)' },
+        { title: 'IC 커머스 프로모션', series: 'IC Collection Vol. 15', badge: 'PROMO', label: 'COMMERCE', sub: '이벤트·배너', bg: 'linear-gradient(135deg, #e11d48, #be123c)' },
+        { title: 'IC 3D 오브젝트 모음', series: 'IC Collection Vol. 14', badge: '3D', label: 'OBJECTS', sub: '입체 그래픽', bg: 'linear-gradient(135deg, #7c3aed, #6d28d9)' },
+        { title: 'IC 푸드 & 카페 패키지', series: 'IC Collection Vol. 13', badge: 'FOOD', label: 'CAFE PACK', sub: '메뉴·브랜딩', bg: 'linear-gradient(135deg, #d97706, #b45309)' },
+        { title: 'IC 트래블 & 시티 가이드', series: 'IC Collection Vol. 12', badge: 'TRAVEL', label: 'CITY GUIDE', sub: '여행·관광', bg: 'linear-gradient(135deg, #0284c7, #0369a1)' },
+        { title: 'IC 미니멀 라인 아이콘', series: 'IC Collection Vol. 11', badge: 'ICON', label: 'LINE SET', sub: 'UI·웹', bg: 'linear-gradient(135deg, #334155, #0f172a)' }
+      ]
+    };
+
+    const curationToast = document.getElementById('curationToast');
+    let toastTimer = null;
+    function showToast(msg) {
+      curationToast.textContent = msg;
+      curationToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => curationToast.classList.remove('show'), 2000);
+    }
+
+    function renderCurationGrid(tab = 'editor') {
+      const list = curationData[tab] || curationData.editor;
+      curationGrid.innerHTML = list.map(item => `
+        <article class="curation-card" data-title="${item.title}">
+          <div class="curation-thumb" style="background:${item.bg};">
+            <span class="curation-badge">${item.badge}</span>
+            <div class="curation-thumb-title">${item.label}</div>
+            <div class="curation-thumb-sub">${item.sub}</div>
+          </div>
+          <div class="curation-name">${item.title}</div>
+          <div class="curation-series">${item.series}</div>
+        </article>
+      `).join('');
+
+      curationGrid.querySelectorAll('.curation-card').forEach(card => {
+        card.addEventListener('click', () => {
+          showToast(`"${card.dataset.title}" 컬렉션 보기`);
+        });
+      });
+    }
+
+    function setCurationTab(tab) {
+      document.querySelectorAll('.curation-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      renderCurationGrid(tab);
+    }
+
+    document.querySelectorAll('.curation-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setCurationTab(btn.dataset.tab));
+    });
+
     renderSearchCards('일러스트', '');
     renderUpdateCards('샘플 콘텐츠');
+    renderCurationGrid('editor');
 
-    function showView(view, menu = '일러스트', sub = '') {
+    function showView(view, menu = '일러스트', sub = '', tab = 'editor') {
       homeView.style.display = 'none';
       searchView.style.display = 'none';
       updateView.style.display = 'none';
+      curationView.style.display = 'none';
 
-      if (view === 'update') {
+      if (view === 'curation') {
+        curationView.style.display = 'block';
+        setCurationTab(tab);
+      } else if (view === 'update') {
         updateView.style.display = 'block';
         document.getElementById('updatePageTitle').textContent = sub || '업데이트';
         renderUpdateCards('샘플 콘텐츠');
@@ -1471,12 +1564,13 @@
         const menu = el.dataset.menu || '일러스트';
         const sub = el.dataset.sub || '';
         const view = el.dataset.view || 'search';
+        const tab = el.dataset.tab || 'editor';
 
         document.querySelectorAll('.gnb-item').forEach(li => li.classList.remove('active'));
         const parentItem = el.closest('.gnb-item');
         if (parentItem) parentItem.classList.add('active');
 
-        showView(view, menu, sub);
+        showView(view, menu, sub, tab);
       });
     });
 
