@@ -945,9 +945,9 @@
             <option value="통합검색">콘텐츠 전체</option>
             <option value="일러스트">일러스트</option>
             <option value="아이콘">아이콘</option>
-            <option value="포토">포토</option>
             <option value="그래픽">편집·CG</option>
             <option value="템플릿">템플릿</option>
+            <option value="포토">포토</option>
             <option value="폰트">폰트</option>
             <option value="영상">영상</option>
             <option value="음원">음원</option>
@@ -1002,16 +1002,7 @@
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="포토" data-view="search">포토</a>
-            <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="포토" data-sub="국내 포토" data-view="search">국내 포토</a></li>
-              <li><a href="#" data-menu="포토" data-sub="해외 포토" data-view="search">해외 포토</a></li>
-              <li><a href="#" data-menu="포토" data-sub="AI 포토" data-view="search">AI 포토</a></li>
-            </ul>
-          </li>
-
-          <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="그래픽" data-view="search">편집·CG</a>
+            <a href="#" class="gnb-link" data-menu="그래픽" data-view="search">그래픽</a>
             <ul class="gnb-dropdown">
               <li><a href="#" data-menu="그래픽" data-sub="편집이미지" data-view="search">편집이미지</a></li>
               <li><a href="#" data-menu="그래픽" data-sub="3D" data-view="search">3D</a></li>
@@ -1029,7 +1020,12 @@
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="AI 콘텐츠" data-view="search">AI 콘텐츠</a>
+            <a href="#" class="gnb-link" data-menu="포토" data-view="search">포토</a>
+            <ul class="gnb-dropdown">
+              <li><a href="#" data-menu="포토" data-sub="국내 포토" data-view="search">국내 포토</a></li>
+              <li><a href="#" data-menu="포토" data-sub="해외 포토" data-view="search">해외 포토</a></li>
+              <li><a href="#" data-menu="포토" data-sub="AI 포토" data-view="search">AI 포토</a></li>
+            </ul>
           </li>
 
           <li class="gnb-item">
@@ -1056,6 +1052,10 @@
           </li>
 
           <li class="gnb-divider" aria-hidden="true"></li>
+
+          <li class="gnb-item">
+            <a href="#" class="gnb-link" data-menu="AI 콘텐츠" data-view="search">AI 콘텐츠</a>
+          </li>
 
           <li class="gnb-item">
             <a href="#" class="gnb-link" data-menu="무료콘텐츠" data-view="search">무료콘텐츠</a>
@@ -1262,9 +1262,9 @@
           <div class="check-item active"><label><input type="checkbox" checked /> 모든 콘텐츠</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 일러스트</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 아이콘</label><span class="check-count">0</span></div>
-          <div class="check-item"><label><input type="checkbox" /> 포토</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 그래픽</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 템플릿</label><span class="check-count">0</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 포토</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 폰트</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 영상</label><span class="check-count">0</span></div>
         </div>
@@ -1357,7 +1357,7 @@
           </svg>
         </button>
 
-        <h1 class="result-title" id="resultTitle">[아이콘] 검색결과 <span>아이콘</span></h1>
+        <h1 class="result-title" id="resultTitle">[일러스트] 검색결과 <span>일러스트</span></h1>
         <span class="result-count">(총 0컷)</span>
       </div>
 
@@ -1594,7 +1594,7 @@
       });
     });
 
-    function renderSearchCards(menuLabel = '아이콘', subLabel = '') {
+    function renderSearchCards(menuLabel = '일러스트', subLabel = '') {
       const displayLabel = subLabel || menuLabel;
       cardsGrid.innerHTML = Array.from({ length: 15 }, (_, i) =>
         `<article class="card">${sampleBoxHtml('CONTENT SAMPLE', `${displayLabel} · ${String(i + 1).padStart(2, '0')}`)}</article>`
@@ -1621,10 +1621,10 @@
       `).join('');
     }
 
-    renderSearchCards('아이콘', '');
+    renderSearchCards('일러스트', '');
     renderUpdateCards('샘플 콘텐츠');
 
-    function showView(view, menu = '아이콘', sub = '') {
+    function showView(view, menu = '일러스트', sub = '') {
       homeView.style.display = 'none';
       searchView.style.display = 'none';
       updateView.style.display = 'none';
@@ -1652,7 +1652,7 @@
     document.querySelectorAll('.gnb-link, .gnb-dropdown a').forEach(el => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
-        const menu = el.dataset.menu || '아이콘';
+        const menu = el.dataset.menu || '일러스트';
         const sub = el.dataset.sub || '';
         const view = el.dataset.view || 'search';
 
