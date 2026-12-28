@@ -47,7 +47,6 @@
       padding: 0 24px;
     }
 
-    /* 로고 및 로그인 영역을 가운데 쪽으로 모음 */
     .header-top {
       max-width: 1200px;
       margin: 0 auto;
@@ -70,6 +69,7 @@
       display: block;
     }
 
+    /* ==================== 검색바 & 커스텀 체크박스 드롭다운 ==================== */
     .search-bar {
       flex: 1;
       max-width: 620px;
@@ -78,27 +78,144 @@
       border-radius: 999px;
       display: flex;
       align-items: center;
-      padding: 0 18px 0 22px;
+      padding: 0 18px 0 6px;
       background: #fff;
       margin-top: 6px;
+      position: relative;
     }
 
-    .search-select {
+    .search-dropdown-wrap {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .search-dropdown-trigger {
+      height: 100%;
+      padding: 0 14px 0 18px;
       border: none;
       background: transparent;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: #222;
-      padding-right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      border-radius: 999px 0 0 999px;
+    }
+
+    .search-dropdown-arrow {
+      width: 14px;
+      height: 14px;
+      color: #222;
+      transition: transform 0.2s ease;
+    }
+
+    .search-dropdown-wrap.open .search-dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* 첨부 이미지와 동일한 드롭다운 팝업 */
+    .search-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: -1.5px;
+      left: -6px;
+      width: 170px;
+      background: #fff;
+      border: 1.5px solid #222;
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      z-index: 300;
+      overflow: hidden;
+    }
+
+    .search-dropdown-wrap.open .search-dropdown-menu {
+      display: block;
+    }
+
+    .search-dropdown-head {
+      height: 46px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #222;
+      border-bottom: 1px solid #e5e7eb;
       cursor: pointer;
-      outline: none;
+    }
+
+    .search-dropdown-head svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .search-check-list {
+      padding: 10px 0 6px;
+    }
+
+    .search-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      font-size: 13.5px;
+      color: #374151;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s;
+    }
+
+    .search-check-item:hover {
+      background-color: #f8fafc;
+    }
+
+    .search-check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #fff;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .search-check-item input[type="checkbox"]:checked {
+      background: #eef4ff;
+      border-color: #7ca7ff;
+    }
+
+    .search-check-item input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 4.5px;
+      top: 1.5px;
+      width: 4.5px;
+      height: 8.5px;
+      border: solid #4b7cf3;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .search-check-divider {
+      height: 1px;
+      background-color: #e5e7eb;
+      margin: 8px 0;
     }
 
     .search-divider {
       width: 1px;
       height: 16px;
       background-color: #d1d5db;
-      margin: 0 12px;
+      margin: 0 12px 0 4px;
     }
 
     .search-input {
@@ -107,6 +224,7 @@
       font-size: 14px;
       outline: none;
       color: #222;
+      min-width: 0;
     }
 
     .search-input::placeholder {
@@ -322,7 +440,6 @@
       padding: 24px 24px 80px;
     }
 
-    /* 상단 3단 히어로 배너 슬라이더 */
     .hero-carousel-wrap {
       position: relative;
       margin-bottom: 24px;
@@ -369,14 +486,9 @@
       justify-content: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       z-index: 10;
-      transition: background 0.15s, transform 0.15s;
     }
 
-    .carousel-arrow:hover {
-      background: #fff;
-      color: #111;
-    }
-
+    .carousel-arrow:hover { background: #fff; color: #111; }
     .carousel-arrow.prev { left: 12px; }
     .carousel-arrow.next { right: 12px; }
 
@@ -387,7 +499,6 @@
       margin-top: 12px;
     }
 
-    /* 라이선스 가격 비교 바 */
     .license-table {
       display: grid;
       grid-template-columns: repeat(9, 1fr);
@@ -410,24 +521,9 @@
     }
 
     .license-col:last-child { border-right: none; }
-
-    .license-name {
-      font-weight: 700;
-      color: #334155;
-      line-height: 1.35;
-    }
-
-    .license-strike {
-      color: #cbd5e1;
-      text-decoration: line-through;
-      font-size: 10px;
-    }
-
-    .license-price {
-      color: #2563eb;
-      font-weight: 800;
-      font-size: 11.5px;
-    }
+    .license-name { font-weight: 700; color: #334155; line-height: 1.35; }
+    .license-strike { color: #cbd5e1; text-decoration: line-through; font-size: 10px; }
+    .license-price { color: #2563eb; font-weight: 800; font-size: 11.5px; }
 
     .benefit-strip {
       display: grid;
@@ -443,52 +539,16 @@
       text-align: center;
     }
 
-    .benefit-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
+    .benefit-item { display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 
-    /* 섹션 공통 */
-    .home-section {
-      margin-bottom: 46px;
-    }
+    .home-section { margin-bottom: 46px; }
+    .home-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .home-section-title { font-size: 20px; font-weight: 800; color: #111; margin-bottom: 16px; }
+    .home-section-head .home-section-title { margin-bottom: 0; }
 
-    .home-section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .home-section-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #111;
-      margin-bottom: 16px;
-    }
-
-    .home-section-head .home-section-title {
-      margin-bottom: 0;
-    }
-
-    /* 신규 업데이트 벤토 그리드 슬라이더 */
-    .new-update-carousel {
-      overflow: hidden;
-      position: relative;
-      cursor: grab;
-    }
-
-    .new-update-carousel:active {
-      cursor: grabbing;
-    }
-
-    .new-update-track {
-      display: flex;
-      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
+    .new-update-carousel { overflow: hidden; position: relative; cursor: grab; }
+    .new-update-carousel:active { cursor: grabbing; }
+    .new-update-track { display: flex; transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1); }
 
     .new-update-page {
       min-width: 100%;
@@ -498,362 +558,72 @@
       gap: 14px;
     }
 
-    .new-update-tall {
-      grid-row: 1 / 3;
-    }
+    .new-update-tall { grid-row: 1 / 3; }
 
-    .dots-indicator {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-    }
+    .dots-indicator { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 16px; }
+    .dot-bar { width: 24px; height: 4px; border-radius: 999px; background: #e2e8f0; border: none; cursor: pointer; padding: 0; transition: background 0.2s, width 0.2s; }
+    .dot-bar.active { background: #334155; width: 34px; }
 
-    .dot-bar {
-      width: 24px;
-      height: 4px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      transition: background 0.2s, width 0.2s;
-    }
+    .next-page-btn { padding: 5px 12px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; color: #334155; }
+    .next-page-btn:hover { background: #f1f5f9; }
 
-    .dot-bar.active {
-      background: #334155;
-      width: 34px;
-    }
+    .rec-best-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start; }
+    .rec-main-card { height: 256px; margin-bottom: 12px; }
+    .rec-sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .rec-sub-card { height: 92px; }
 
-    .next-page-btn {
-      padding: 5px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 999px;
-      background: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-      transition: background 0.15s;
-    }
+    .best-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .best-head .home-section-title { margin-bottom: 0; }
+    .best-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .best-card { height: 176px; }
 
-    .next-page-btn:hover {
-      background: #f1f5f9;
-    }
+    .welcome-banner { width: 100%; height: 82px; border-radius: 12px; background: #f1f5f9; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 46px; font-size: 14px; font-weight: 700; color: #334155; }
 
-    /* 추천 콘텐츠 & 베스트 테마 2단 */
-    .rec-best-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .rec-main-card {
-      height: 256px;
-      margin-bottom: 12px;
-    }
-
-    .rec-sub-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .rec-sub-card {
-      height: 92px;
-    }
-
-    .best-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .best-head .home-section-title {
-      margin-bottom: 0;
-    }
-
-    .best-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .best-card {
-      height: 176px;
-    }
-
-    /* 웰컴 배너 */
-    .welcome-banner {
-      width: 100%;
-      height: 82px;
-      border-radius: 12px;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 46px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    /* 무료 콘텐츠 탭 & 5열 그리드 */
-    .free-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-bottom: 1px solid #e5e7eb;
-      margin-bottom: 18px;
-    }
-
-    .free-tab {
-      border: none;
-      background: transparent;
-      padding: 12px 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #64748b;
-      border-bottom: 2px solid transparent;
-    }
-
-    .free-tab.active {
-      color: #111;
-      border-bottom-color: #111;
-    }
-
-    .free-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
-
-    .free-card {
-      aspect-ratio: 1 / 1;
-    }
+    .free-tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid #e5e7eb; margin-bottom: 18px; }
+    .free-tab { border: none; background: transparent; padding: 12px 8px; font-size: 13px; font-weight: 600; color: #64748b; border-bottom: 2px solid transparent; }
+    .free-tab.active { color: #111; border-bottom-color: #111; }
+    .free-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .free-card { aspect-ratio: 1 / 1; }
 
     /* ==================== 검색결과 레이아웃 ==================== */
-    .main-layout {
-      display: none;
-      max-width: 1600px;
-      margin: 0 auto;
-      min-height: calc(100vh - 137px);
-      position: relative;
-    }
+    .main-layout { display: none; max-width: 1600px; margin: 0 auto; min-height: calc(100vh - 137px); position: relative; }
+    .sidebar { width: 210px; flex-shrink: 0; border-right: 1px solid #eceef1; padding: 22px 16px; background-color: #fff; transition: width 0.2s ease, padding 0.2s ease, opacity 0.2s ease; overflow: hidden; }
+    .sidebar.collapsed { width: 0; padding: 0; border-right: none; opacity: 0; }
+    .sidebar-section { margin-bottom: 24px; min-width: 176px; }
+    .sidebar-heading { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #222; margin-bottom: 14px; cursor: pointer; }
 
-    .sidebar {
-      width: 210px;
-      flex-shrink: 0;
-      border-right: 1px solid #eceef1;
-      padding: 22px 16px;
-      background-color: #fff;
-      transition: width 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
-      overflow: hidden;
-    }
-
-    .sidebar.collapsed {
-      width: 0;
-      padding: 0;
-      border-right: none;
-      opacity: 0;
-    }
-
-    .sidebar-section {
-      margin-bottom: 24px;
-      min-width: 176px;
-    }
-
-    .sidebar-heading {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #222;
-      margin-bottom: 14px;
-      cursor: pointer;
-    }
-
-    .check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #f1f3f5;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: #6b7280;
-      cursor: pointer;
-    }
-
-    .check-item label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-    }
-
-    .check-item input[type="checkbox"] {
-      accent-color: #4b7cf3;
-      width: 14px;
-      height: 14px;
-      cursor: pointer;
-    }
-
+    .check-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid #f1f3f5; }
+    .check-item { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: #6b7280; cursor: pointer; }
+    .check-item label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+    .check-item input[type="checkbox"] { accent-color: #4b7cf3; width: 14px; height: 14px; cursor: pointer; }
     .check-item.active { color: #4b7cf3; font-weight: 600; }
     .check-count { font-size: 12px; color: #9ca3af; }
     .check-item.active .check-count { color: #4b7cf3; }
 
-    /* ==================== LNB 카테고리 & 아코디언 ==================== */
-    .lnb-cat-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #222;
-      margin: 4px 0 12px;
-      padding-left: 2px;
-    }
+    .lnb-cat-title { font-size: 13px; font-weight: 700; color: #222; margin: 4px 0 12px; padding-left: 2px; }
+    .cat-list { display: flex; flex-direction: column; gap: 6px; }
+    .cat-group { border: 1px solid transparent; border-radius: 8px; background: #f9fafb; transition: background-color 0.2s, border-color 0.2s; overflow: hidden; }
+    .cat-group.open { background: #fff; border-color: #d1d5db; }
+    .cat-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: none; background: transparent; font-size: 12.5px; color: #374151; text-align: left; }
+    .cat-btn:hover { color: #4b7cf3; }
+    .cat-group.open .cat-btn { color: #111; font-weight: 600; }
+    .cat-arrow { width: 14px; height: 14px; color: #4b5563; flex-shrink: 0; transition: transform 0.2s ease; }
+    .cat-group.open .cat-arrow { transform: rotate(180deg); color: #111; }
+    .cat-sub-list { display: none; flex-direction: column; padding: 0 12px 10px; gap: 7px; }
+    .cat-group.open .cat-sub-list { display: flex; }
+    .cat-sub-item { font-size: 12px; color: #6b7280; cursor: pointer; padding: 2px 0; }
+    .cat-sub-item:hover { color: #4b7cf3; font-weight: 500; }
 
-    .cat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .cat-group {
-      border: 1px solid transparent;
-      border-radius: 8px;
-      background: #f9fafb;
-      transition: background-color 0.2s, border-color 0.2s;
-      overflow: hidden;
-    }
-
-    .cat-group.open {
-      background: #fff;
-      border-color: #d1d5db;
-    }
-
-    .cat-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border: none;
-      background: transparent;
-      font-size: 12.5px;
-      color: #374151;
-      text-align: left;
-      transition: color 0.15s;
-    }
-
-    .cat-btn:hover {
-      color: #4b7cf3;
-    }
-
-    .cat-group.open .cat-btn {
-      color: #111;
-      font-weight: 600;
-    }
-
-    .cat-arrow {
-      width: 14px;
-      height: 14px;
-      color: #4b5563;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-    }
-
-    .cat-group.open .cat-arrow {
-      transform: rotate(180deg);
-      color: #111;
-    }
-
-    .cat-sub-list {
-      display: none;
-      flex-direction: column;
-      padding: 0 12px 10px;
-      gap: 7px;
-    }
-
-    .cat-group.open .cat-sub-list {
-      display: flex;
-    }
-
-    .cat-sub-item {
-      font-size: 12px;
-      color: #6b7280;
-      cursor: pointer;
-      padding: 2px 0;
-      transition: color 0.15s;
-    }
-
-    .cat-sub-item:hover {
-      color: #4b7cf3;
-      font-weight: 500;
-    }
-
-    .content-area {
-      flex: 1;
-      padding: 26px 28px 60px;
-      min-width: 0;
-    }
-
-    .result-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .lnb-toggle-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background-color: #5b84e8;
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(91, 132, 232, 0.25);
-    }
-
+    .content-area { flex: 1; padding: 26px 28px 60px; min-width: 0; }
+    .result-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .lnb-toggle-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background-color: #5b84e8; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(91, 132, 232, 0.25); }
     .result-title { font-size: 21px; font-weight: 700; color: #111; }
     .result-title span { color: #4b7cf3; }
     .result-count { font-size: 13px; color: #6b7280; margin-left: 2px; }
 
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
+    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
     .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .filter-select {
-      height: 34px;
-      padding: 0 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 999px;
-      background: #fff;
-      font-size: 12.5px;
-      color: #374151;
-      outline: none;
-      cursor: pointer;
-    }
-
+    .filter-select { height: 34px; padding: 0 12px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; font-size: 12.5px; color: #374151; outline: none; cursor: pointer; }
     .filter-select.highlight { border-color: #93c5fd; background: #eff6ff; color: #2563eb; }
 
     .grid-switcher { display: flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; }
@@ -869,27 +639,17 @@
     .cards-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .cards-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
     .cards-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
-
     .card { aspect-ratio: 1 / 1; cursor: pointer; }
 
     /* ==================== 업데이트 페이지 전용 뷰 ==================== */
-    .update-view {
-      display: none;
-      width: 100%;
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 28px 24px 60px;
-    }
-
+    .update-view { display: none; width: 100%; max-width: 1600px; margin: 0 auto; padding: 28px 24px 60px; }
     .update-top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-bottom: 28px; flex-wrap: wrap; }
     .update-left-head { flex: 1; min-width: 480px; }
     .update-page-title { font-size: 28px; font-weight: 800; color: #111; margin-bottom: 18px; }
-
     .month-bar { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 12px; background: #fff; flex-wrap: wrap; }
     .year-select { border: none; font-size: 14px; font-weight: 700; color: #111; padding-right: 10px; border-right: 1px solid #e5e7eb; margin-right: 4px; outline: none; }
     .month-btn { border: none; background: transparent; padding: 6px 10px; font-size: 13px; font-weight: 500; color: #4b5563; border-radius: 6px; }
     .month-btn.active { color: #2563eb; font-weight: 700; border-bottom: 2px solid #2563eb; border-radius: 0; }
-
     .update-stats { margin-top: 12px; font-size: 12.5px; color: #4b5563; display: flex; gap: 12px; flex-wrap: wrap; }
     .update-stats span strong { color: #2563eb; font-weight: 700; }
 
@@ -940,18 +700,38 @@
           <img src="https://www.iclickart.co.kr/resource/images/main/renewal/2024/logo.png" alt="iclickart" />
         </a>
 
+        <!-- 첨부 이미지와 동일한 검색창 + 커스텀 체크박스 드롭다운 -->
         <div class="search-bar">
-          <select class="search-select" id="headerCategorySelect" aria-label="카테고리 선택">
-            <option value="통합검색">콘텐츠 전체</option>
-            <option value="일러스트">일러스트</option>
-            <option value="아이콘">아이콘</option>
-            <option value="그래픽">그래픽</option>
-            <option value="템플릿">템플릿</option>
-            <option value="포토">포토</option>
-            <option value="폰트">폰트</option>
-            <option value="영상">영상</option>
-            <option value="음원">음원</option>
-          </select>
+          <div class="search-dropdown-wrap" id="searchDropdownWrap">
+            <button type="button" class="search-dropdown-trigger" id="searchDropdownTrigger">
+              <span id="searchDropdownLabel">콘텐츠 전체</span>
+              <svg class="search-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="search-dropdown-menu" id="searchDropdownMenu">
+              <div class="search-dropdown-head" id="searchDropdownHead">
+                <span id="searchDropdownHeadLabel">콘텐츠 전체</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+              </div>
+              <div class="search-check-list">
+                <label class="search-check-item"><input type="checkbox" value="콘텐츠 전체" checked /> 콘텐츠 전체</label>
+                <label class="search-check-item"><input type="checkbox" value="일러스트" /> 일러스트</label>
+                <label class="search-check-item"><input type="checkbox" value="아이콘" /> 아이콘</label>
+                <label class="search-check-item"><input type="checkbox" value="포토" /> 포토</label>
+                <label class="search-check-item"><input type="checkbox" value="편집·CG" /> 편집·CG</label>
+                <label class="search-check-item"><input type="checkbox" value="템플릿" /> 템플릿</label>
+                <label class="search-check-item"><input type="checkbox" value="영상" /> 영상</label>
+                <div class="search-check-divider"></div>
+                <label class="search-check-item"><input type="checkbox" value="폰트" /> 폰트</label>
+                <label class="search-check-item"><input type="checkbox" value="음원" /> 음원</label>
+              </div>
+            </div>
+          </div>
+
           <span class="search-divider"></span>
           <input type="text" class="search-input" id="searchInput" placeholder="검색어를 입력해주세요" />
           <button type="button" class="search-btn" aria-label="검색">
@@ -1006,8 +786,8 @@
             <ul class="gnb-dropdown">
               <li><a href="#" data-menu="그래픽" data-sub="편집이미지" data-view="search">편집이미지</a></li>
               <li><a href="#" data-menu="그래픽" data-sub="3D" data-view="search">3D</a></li>
-              <li><a href="#" data-menu="그래픽" data-sub="3D" data-view="search">PNG</a></li>
-              <li><a href="#" data-menu="그래픽" data-sub="PNG" data-view="search">AI 그래픽</a></li>
+              <li><a href="#" data-menu="그래픽" data-sub="PNG" data-view="search">PNG</a></li>
+              <li><a href="#" data-menu="그래픽" data-sub="AI 그래픽" data-view="search">AI 그래픽</a></li>
             </ul>
           </li>
 
@@ -1081,7 +861,6 @@
 
   <!-- ==================== 0) 본 메인 페이지 뷰 ==================== -->
   <main class="home-view" id="homeView">
-    <!-- 상단 3단 히어로 배너 슬라이더 (자동 이동 + 마우스 드래그 + 화살표) -->
     <section style="margin-bottom: 24px;">
       <div class="hero-carousel-wrap" id="heroCarouselWrap">
         <button type="button" class="carousel-arrow prev" id="heroPrevBtn" aria-label="이전 배너">‹</button>
@@ -1165,7 +944,6 @@
       </div>
     </section>
 
-    <!-- 라이선스 요약 바 -->
     <section class="license-table" aria-label="라이선스 가격 요약">
       <div class="license-col"><div class="license-name">유튜브<br/>라이선스</div><div class="license-strike">180,000원</div><div class="license-price">50% 90,000원</div></div>
       <div class="license-col"><div class="license-name">스탠다드<br/>자사</div><div class="license-strike">385,000원</div><div class="license-price">20% 308,000원</div></div>
@@ -1188,7 +966,6 @@
       <div class="benefit-item">외주·용역 패키지</div>
     </div>
 
-    <!-- 신규 업데이트 (자동 이동 + 다음장 클릭 + 드래그 지원) -->
     <section class="home-section">
       <div class="home-section-head">
         <h2 class="home-section-title">신규 업데이트</h2>
@@ -1205,7 +982,6 @@
       </div>
     </section>
 
-    <!-- 추천 콘텐츠 & 베스트 테마 -->
     <section class="home-section rec-best-grid">
       <div>
         <h2 class="home-section-title">추천 콘텐츠</h2>
@@ -1230,13 +1006,11 @@
       </div>
     </section>
 
-    <!-- 웰컴 배너 -->
     <div class="welcome-banner">
       <span class="sample-tag">WELCOME BENEFIT</span>
       <span>쉽게 구분해서 사용하는 인물 콘텐츠 · 의료 성형 뷰티 사용 가이드 예시</span>
     </div>
 
-    <!-- 무료 콘텐츠 -->
     <section class="home-section">
       <h2 class="home-section-title">무료 콘텐츠</h2>
       <div class="free-tabs" id="freeTabs">
@@ -1444,6 +1218,54 @@
     const lnbIconOpen = document.getElementById('lnbIconOpen');
     const lnbIconClosed = document.getElementById('lnbIconClosed');
 
+    /* ==================== 검색창 커스텀 드롭다운 ==================== */
+    const searchDropdownWrap = document.getElementById('searchDropdownWrap');
+    const searchDropdownTrigger = document.getElementById('searchDropdownTrigger');
+    const searchDropdownHead = document.getElementById('searchDropdownHead');
+    const searchDropdownLabel = document.getElementById('searchDropdownLabel');
+    const searchDropdownHeadLabel = document.getElementById('searchDropdownHeadLabel');
+    const searchCheckboxes = Array.from(document.querySelectorAll('.search-check-item input[type="checkbox"]'));
+
+    searchDropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      searchDropdownWrap.classList.toggle('open');
+    });
+
+    searchDropdownHead.addEventListener('click', (e) => {
+      e.stopPropagation();
+      searchDropdownWrap.classList.remove('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchDropdownWrap.contains(e.target)) {
+        searchDropdownWrap.classList.remove('open');
+      }
+    });
+
+    function updateSearchLabel() {
+      const checked = searchCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
+      let label = '콘텐츠 전체';
+      if (checked.length === 1) label = checked[0];
+      else if (checked.length > 1) label = `${checked[0]} 외 ${checked.length - 1}`;
+      searchDropdownLabel.textContent = label;
+      searchDropdownHeadLabel.textContent = label;
+    }
+
+    searchCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.value === '콘텐츠 전체' && cb.checked) {
+          searchCheckboxes.forEach(other => { if (other !== cb) other.checked = false; });
+        } else if (cb.value !== '콘텐츠 전체' && cb.checked) {
+          const allCb = searchCheckboxes.find(x => x.value === '콘텐츠 전체');
+          if (allCb) allCb.checked = false;
+        }
+        if (!searchCheckboxes.some(x => x.checked)) {
+          searchCheckboxes[0].checked = true;
+        }
+        updateSearchLabel();
+      });
+    });
+
     const imgIconSvg = `
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -1496,10 +1318,7 @@
       if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); startAuto(); });
 
       dots.forEach((dot, idx) => {
-        dot.addEventListener('click', () => {
-          goTo(idx);
-          startAuto();
-        });
+        dot.addEventListener('click', () => { goTo(idx); startAuto(); });
       });
 
       wrapEl.addEventListener('mousedown', (e) => {
@@ -1682,15 +1501,11 @@
       });
     });
 
-    // LNB 카테고리 아코디언 펼치기/닫기
     document.querySelectorAll('.cat-group .cat-btn').forEach(btn => {
       const group = btn.closest('.cat-group');
       const subList = group.querySelector('.cat-sub-list');
       if (!subList) return;
-
-      btn.addEventListener('click', () => {
-        group.classList.toggle('open');
-      });
+      btn.addEventListener('click', () => group.classList.toggle('open'));
     });
   </script>
 </body>
