@@ -712,6 +712,94 @@
     .check-count { font-size: 12px; color: #9ca3af; }
     .check-item.active .check-count { color: #4b7cf3; }
 
+    /* ==================== LNB 카테고리 & 아코디언 ==================== */
+    .lnb-cat-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #222;
+      margin: 4px 0 12px;
+      padding-left: 2px;
+    }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-group {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #f9fafb;
+      transition: background-color 0.2s, border-color 0.2s;
+      overflow: hidden;
+    }
+
+    .cat-group.open {
+      background: #fff;
+      border-color: #d1d5db;
+    }
+
+    .cat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      color: #374151;
+      text-align: left;
+      transition: color 0.15s;
+    }
+
+    .cat-btn:hover {
+      color: #4b7cf3;
+    }
+
+    .cat-group.open .cat-btn {
+      color: #111;
+      font-weight: 600;
+    }
+
+    .cat-arrow {
+      width: 14px;
+      height: 14px;
+      color: #4b5563;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .cat-group.open .cat-arrow {
+      transform: rotate(180deg);
+      color: #111;
+    }
+
+    .cat-sub-list {
+      display: none;
+      flex-direction: column;
+      padding: 0 12px 10px;
+      gap: 7px;
+    }
+
+    .cat-group.open .cat-sub-list {
+      display: flex;
+    }
+
+    .cat-sub-item {
+      font-size: 12px;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 0.15s;
+    }
+
+    .cat-sub-item:hover {
+      color: #4b7cf3;
+      font-weight: 500;
+    }
+
     .content-area {
       flex: 1;
       padding: 26px 28px 60px;
@@ -1181,6 +1269,77 @@
           <div class="check-item"><label><input type="checkbox" /> 영상</label><span class="check-count">0</span></div>
         </div>
       </div>
+
+      <div class="sidebar-section">
+        <div class="lnb-cat-title">카테고리</div>
+        <div class="cat-list">
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+              <li class="cat-sub-item">세부 카테고리 3</li>
+            </ul>
+          </div>
+
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+            </ul>
+          </div>
+
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+              <li class="cat-sub-item">세부 카테고리 3</li>
+              <li class="cat-sub-item">세부 카테고리 4</li>
+            </ul>
+          </div>
+
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+            </ul>
+          </div>
+
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </aside>
 
     <main class="content-area">
@@ -1523,6 +1682,17 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+      });
+    });
+
+    // LNB 카테고리 아코디언 펼치기/닫기
+    document.querySelectorAll('.cat-group .cat-btn').forEach(btn => {
+      const group = btn.closest('.cat-group');
+      const subList = group.querySelector('.cat-sub-list');
+      if (!subList) return;
+
+      btn.addEventListener('click', () => {
+        group.classList.toggle('open');
       });
     });
   </script>
