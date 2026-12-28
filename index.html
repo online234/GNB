@@ -712,24 +712,13 @@
     .check-count { font-size: 12px; color: #9ca3af; }
     .check-item.active .check-count { color: #4b7cf3; }
 
-    /* 통합된 단일 카테고리 탭 */
-    .pill-tabs {
-      display: flex;
-      background: #f3f4f6;
-      border-radius: 999px;
-      padding: 3px;
-      margin-bottom: 14px;
-    }
-
-    .pill-tab {
-      width: 100%;
-      border: none;
-      background: #222;
-      color: #fff;
-      padding: 7px 0;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 999px;
+    /* ==================== LNB 카테고리 & 아코디언 ==================== */
+    .lnb-cat-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #222;
+      margin: 14px 0 12px;
+      padding-left: 2px;
     }
 
     .cat-list {
@@ -738,21 +727,78 @@
       gap: 6px;
     }
 
+    .cat-group {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #f9fafb;
+      transition: background-color 0.2s, border-color 0.2s;
+      overflow: hidden;
+    }
+
+    .cat-group.open {
+      background: #fff;
+      border-color: #d1d5db;
+    }
+
     .cat-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border: none;
-      border-radius: 6px;
-      background: #f9fafb;
+      background: transparent;
       font-size: 12.5px;
       color: #374151;
       text-align: left;
+      transition: color 0.15s;
     }
 
-    .cat-btn:hover { background: #eef2ff; color: #4b7cf3; }
+    .cat-btn:hover {
+      color: #4b7cf3;
+    }
+
+    .cat-group.open .cat-btn {
+      color: #111;
+      font-weight: 600;
+    }
+
+    .cat-arrow {
+      width: 14px;
+      height: 14px;
+      color: #4b5563;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .cat-group.open .cat-arrow {
+      transform: rotate(180deg);
+      color: #111;
+    }
+
+    .cat-sub-list {
+      display: none;
+      flex-direction: column;
+      padding: 0 12px 10px;
+      gap: 7px;
+    }
+
+    .cat-group.open .cat-sub-list {
+      display: flex;
+    }
+
+    .cat-sub-item {
+      font-size: 12px;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 0.15s;
+    }
+
+    .cat-sub-item:hover {
+      color: #4b7cf3;
+      font-weight: 500;
+    }
 
     .content-area {
       flex: 1;
@@ -1043,7 +1089,6 @@
       <div class="hero-carousel-wrap" id="heroCarouselWrap">
         <button type="button" class="carousel-arrow prev" id="heroPrevBtn" aria-label="이전 배너">‹</button>
         <div class="hero-track" id="heroTrack">
-          <!-- 페이지 1 -->
           <div class="hero-slide-page">
             <div class="home-hero-card">
               <div class="sample-box">
@@ -1067,7 +1112,6 @@
               </div>
             </div>
           </div>
-          <!-- 페이지 2 -->
           <div class="hero-slide-page">
             <div class="home-hero-card">
               <div class="sample-box" style="background:#f0f7ff;">
@@ -1091,7 +1135,6 @@
               </div>
             </div>
           </div>
-          <!-- 페이지 3 -->
           <div class="hero-slide-page">
             <div class="home-hero-card">
               <div class="sample-box" style="background:#fef6f8;">
@@ -1229,23 +1272,73 @@
 
       <div class="sidebar-section">
         <div class="sidebar-heading" id="sidebarCategoryTitle">아이콘</div>
-        <!-- '카테고리' 단일 탭으로 통합 -->
-        <div class="pill-tabs">
-          <button type="button" class="pill-tab active">카테고리</button>
-        </div>
-        <!-- 하단 카테고리 전부 '미리보기'로 변경 -->
+        <div class="lnb-cat-title">카테고리</div>
         <div class="cat-list">
-          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
-          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+              <li class="cat-sub-item">세부 카테고리 3</li>
+            </ul>
+          </div>
+
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+            </ul>
+          </div>
+
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+              <li class="cat-sub-item">세부 카테고리 3</li>
+              <li class="cat-sub-item">세부 카테고리 4</li>
+            </ul>
+          </div>
+
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+          <div class="cat-group"><button type="button" class="cat-btn"><span>미리보기</span></button></div>
+
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+            </ul>
+          </div>
+
+          <div class="cat-group">
+            <button type="button" class="cat-btn">
+              <span>미리보기</span>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="cat-sub-list">
+              <li class="cat-sub-item">세부 카테고리 1</li>
+              <li class="cat-sub-item">세부 카테고리 2</li>
+            </ul>
+          </div>
         </div>
       </div>
     </aside>
@@ -1373,7 +1466,7 @@
       `;
     }
 
-    /* ==================== 공용 슬라이더 생성 함수 (자동 이동 + 마우스 드래그) ==================== */
+    /* ==================== 공용 슬라이더 생성 함수 ==================== */
     function initCarousel({ wrapEl, trackEl, dotsContainer, totalSlides, intervalMs = 4000, prevBtn, nextBtn }) {
       let current = 0;
       let timer = null;
@@ -1413,7 +1506,6 @@
         });
       });
 
-      // 마우스 드래그(스와이프) 지원
       wrapEl.addEventListener('mousedown', (e) => {
         isDragging = true;
         startX = e.clientX;
@@ -1438,7 +1530,6 @@
         startAuto();
       });
 
-      // 호버 시 일시정지
       wrapEl.addEventListener('mouseenter', stopAuto);
       wrapEl.addEventListener('mouseleave', () => { if (!isDragging) startAuto(); });
 
@@ -1446,7 +1537,6 @@
       startAuto();
     }
 
-    // 1) 신규 업데이트 슬라이드 페이지 4개 생성
     const updatePagesData = [
       ['NEW UPDATE 01', 'NEW UPDATE 02', 'NEW UPDATE 03', 'NEW UPDATE 04', 'NEW UPDATE 05'],
       ['NEW UPDATE 06', 'NEW UPDATE 07', 'NEW UPDATE 08', 'NEW UPDATE 09', 'NEW UPDATE 10'],
@@ -1463,7 +1553,6 @@
       </div>
     `).join('');
 
-    // 슬라이더 초기화
     initCarousel({
       wrapEl: document.getElementById('heroCarouselWrap'),
       trackEl: document.getElementById('heroTrack'),
@@ -1483,7 +1572,6 @@
       nextBtn: document.getElementById('updateNextBtn')
     });
 
-    // 추천 콘텐츠 / 베스트 테마 / 무료 콘텐츠 렌더링
     document.getElementById('recSubGrid').innerHTML = Array.from({ length: 3 }, (_, i) =>
       `<div class="rec-sub-card">${sampleBoxHtml('SUB ' + (i + 1))}</div>`
     ).join('');
@@ -1507,7 +1595,6 @@
       });
     });
 
-    // 검색결과 카드 렌더링
     function renderSearchCards(menuLabel = '아이콘', subLabel = '') {
       const displayLabel = subLabel || menuLabel;
       cardsGrid.innerHTML = Array.from({ length: 15 }, (_, i) =>
@@ -1515,7 +1602,6 @@
       ).join('');
     }
 
-    // 업데이트 카드 렌더링
     function renderUpdateCards(label = '샘플 콘텐츠') {
       updateGrid.innerHTML = Array.from({ length: 10 }, (_, i) => `
         <article class="update-card">
@@ -1598,6 +1684,17 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+      });
+    });
+
+    // LNB 카테고리 아코디언 펼치기/닫기
+    document.querySelectorAll('.cat-group .cat-btn').forEach(btn => {
+      const group = btn.closest('.cat-group');
+      const subList = group.querySelector('.cat-sub-list');
+      if (!subList) return;
+
+      btn.addEventListener('click', () => {
+        group.classList.toggle('open');
       });
     });
   </script>
