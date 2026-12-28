@@ -236,7 +236,6 @@
       line-height: 1;
     }
 
-    /* 4. GNB 하단 분류 팝업 가로 사이즈 축소 */
     .gnb-dropdown {
       display: none;
       position: absolute;
@@ -274,113 +273,261 @@
       font-weight: 600;
     }
 
-    /* ==================== 2. 본 메인 페이지 뷰 ==================== */
-    .home-view {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 36px 24px 80px;
-    }
-
-    .hero-banner {
+    /* ==================== 플레이스홀더 공통 ==================== */
+    .sample-box {
       width: 100%;
-      height: 300px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      height: 100%;
+      background: #f8fafc;
       border: 1px solid #e2e8f0;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .hero-badge {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #4b7cf3;
-      background: #eff4ff;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    .hero-title {
-      font-size: 26px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .hero-desc {
-      font-size: 14px;
+      gap: 8px;
       color: #64748b;
+      padding: 16px;
+      text-align: center;
+      transition: background-color 0.15s, border-color 0.15s;
     }
 
-    .keyword-row {
+    .sample-box:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .sample-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #475569;
+      text-transform: uppercase;
+    }
+
+    .sample-sub {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* ==================== 0) 본 메인 페이지 뷰 (첨부 레이아웃 동일) ==================== */
+    .home-view {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 24px 80px;
+    }
+
+    /* 상단 3단 히어로 배너 */
+    .home-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .home-hero-card {
+      height: 300px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    /* 라이선스 가격 비교 바 */
+    .license-table {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .license-col {
+      padding: 12px 8px;
+      border-right: 1px solid #eef0f3;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .license-col:last-child { border-right: none; }
+
+    .license-name {
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .license-strike {
+      color: #cbd5e1;
+      text-decoration: line-through;
+      font-size: 10px;
+    }
+
+    .license-price {
+      color: #2563eb;
+      font-weight: 800;
+      font-size: 11.5px;
+    }
+
+    .benefit-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid #eef0f3;
+      border-radius: 10px;
+      background: #fafbfd;
+      margin-bottom: 42px;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .benefit-item {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 48px;
+      gap: 6px;
+      white-space: nowrap;
     }
 
-    .keyword-chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid #e2e8f0;
-      background: #fff;
-      font-size: 12.5px;
-      color: #475569;
-      transition: all 0.15s;
-    }
-
-    .keyword-chip:hover {
-      border-color: #4b7cf3;
-      color: #4b7cf3;
-      background: #eff4ff;
-    }
-
+    /* 섹션 공통 */
     .home-section {
-      margin-bottom: 48px;
-    }
-
-    .home-section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 46px;
     }
 
     .home-section-title {
       font-size: 20px;
       font-weight: 800;
       color: #111;
+      margin-bottom: 16px;
     }
 
-    .home-more-btn {
-      font-size: 13px;
-      color: #64748b;
-      background: none;
-      border: none;
-    }
-
-    .home-more-btn:hover {
-      color: #4b7cf3;
-    }
-
-    .home-grid-4 {
+    /* 신규 업데이트 벤토 그리드 */
+    .new-update-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      grid-template-rows: repeat(2, 162px);
+      gap: 14px;
     }
 
-    .home-grid-5 {
+    .new-update-tall {
+      grid-row: 1 / 3;
+    }
+
+    .dots-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .dot-bar {
+      width: 24px;
+      height: 3px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+
+    .dot-bar.active {
+      background: #334155;
+    }
+
+    /* 추천 콘텐츠 & 베스트 테마 2단 */
+    .rec-best-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .rec-main-card {
+      height: 256px;
+      margin-bottom: 12px;
+    }
+
+    .rec-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .rec-sub-card {
+      height: 92px;
+    }
+
+    .best-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .best-head .home-section-title {
+      margin-bottom: 0;
+    }
+
+    .best-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .best-card {
+      height: 176px;
+    }
+
+    /* 웰컴 배너 */
+    .welcome-banner {
+      width: 100%;
+      height: 82px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 46px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* 무료 콘텐츠 탭 & 5열 그리드 */
+    .free-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 18px;
+    }
+
+    .free-tab {
+      border: none;
+      background: transparent;
+      padding: 12px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      border-bottom: 2px solid transparent;
+    }
+
+    .free-tab.active {
+      color: #111;
+      border-bottom-color: #111;
+    }
+
+    .free-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 14px;
+    }
+
+    .free-card {
+      aspect-ratio: 1 / 1;
     }
 
     /* ==================== 검색결과 레이아웃 ==================== */
@@ -456,19 +603,9 @@
       cursor: pointer;
     }
 
-    .check-item.active {
-      color: #4b7cf3;
-      font-weight: 600;
-    }
-
-    .check-count {
-      font-size: 12px;
-      color: #9ca3af;
-    }
-
-    .check-item.active .check-count {
-      color: #4b7cf3;
-    }
+    .check-item.active { color: #4b7cf3; font-weight: 600; }
+    .check-count { font-size: 12px; color: #9ca3af; }
+    .check-item.active .check-count { color: #4b7cf3; }
 
     .pill-tabs {
       display: flex;
@@ -489,10 +626,7 @@
       border-radius: 999px;
     }
 
-    .pill-tab.active {
-      background: #222;
-      color: #fff;
-    }
+    .pill-tab.active { background: #222; color: #fff; }
 
     .cat-list {
       display: flex;
@@ -514,10 +648,7 @@
       text-align: left;
     }
 
-    .cat-btn:hover {
-      background: #eef2ff;
-      color: #4b7cf3;
-    }
+    .cat-btn:hover { background: #eef2ff; color: #4b7cf3; }
 
     .content-area {
       flex: 1;
@@ -546,25 +677,9 @@
       box-shadow: 0 2px 6px rgba(91, 132, 232, 0.25);
     }
 
-    .lnb-toggle-btn:hover {
-      background-color: #466ed6;
-    }
-
-    .result-title {
-      font-size: 21px;
-      font-weight: 700;
-      color: #111;
-    }
-
-    .result-title span {
-      color: #4b7cf3;
-    }
-
-    .result-count {
-      font-size: 13px;
-      color: #6b7280;
-      margin-left: 2px;
-    }
+    .result-title { font-size: 21px; font-weight: 700; color: #111; }
+    .result-title span { color: #4b7cf3; }
+    .result-count { font-size: 13px; color: #6b7280; margin-left: 2px; }
 
     .toolbar {
       display: flex;
@@ -575,13 +690,7 @@
       margin-bottom: 20px;
     }
 
-    .toolbar-left,
-    .toolbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .filter-select {
       height: 34px;
@@ -595,120 +704,23 @@
       cursor: pointer;
     }
 
-    .filter-select.highlight {
-      border-color: #93c5fd;
-      background: #eff6ff;
-      color: #2563eb;
-    }
+    .filter-select.highlight { border-color: #93c5fd; background: #eff6ff; color: #2563eb; }
 
-    .grid-switcher {
-      display: flex;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .grid-btn {
-      width: 32px;
-      height: 32px;
-      border: none;
-      background: #fff;
-      color: #9ca3af;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      border-right: 1px solid #e5e7eb;
-    }
-
+    .grid-switcher { display: flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; }
+    .grid-btn { width: 32px; height: 32px; border: none; background: #fff; color: #9ca3af; border-right: 1px solid #e5e7eb; }
     .grid-btn:last-child { border-right: none; }
     .grid-btn.active { background: #f3f4f6; color: #111; }
 
-    .pagination-mini {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      color: #6b7280;
-      margin-left: 6px;
-    }
+    .pagination-mini { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #6b7280; margin-left: 6px; }
+    .page-input { width: 44px; height: 30px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center; font-size: 12.5px; }
+    .page-arrow { width: 26px; height: 26px; border: none; background: transparent; color: #6b7280; font-size: 14px; }
 
-    .page-input {
-      width: 44px;
-      height: 30px;
-      border: 1px solid #d1d5db;
-      border-radius: 4px;
-      text-align: center;
-      font-size: 12.5px;
-    }
-
-    .page-arrow {
-      width: 26px;
-      height: 26px;
-      border: none;
-      background: transparent;
-      color: #6b7280;
-      font-size: 14px;
-    }
-
-    /* 1. 깔끔한 플레이스홀더 카드 디자인 */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
-
+    .cards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
     .cards-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .cards-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
     .cards-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
 
-    .card {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border: 1px solid #e8ecf1;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #f8fafc;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-    }
-
-    .card:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-      transform: translateY(-2px);
-    }
-
-    .card-preview {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      text-align: center;
-      gap: 8px;
-    }
-
-    .placeholder-icon {
-      color: #94a3b8;
-      opacity: 0.75;
-    }
-
-    .card-preview-label {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: #64748b;
-      text-transform: uppercase;
-    }
-
-    .card-preview-sub {
-      font-size: 11.5px;
-      color: #94a3b8;
-      font-weight: 500;
-    }
+    .card { aspect-ratio: 1 / 1; cursor: pointer; }
 
     /* ==================== 업데이트 페이지 전용 뷰 ==================== */
     .update-view {
@@ -719,255 +731,51 @@
       padding: 28px 24px 60px;
     }
 
-    .update-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 32px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
+    .update-top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-bottom: 28px; flex-wrap: wrap; }
+    .update-left-head { flex: 1; min-width: 480px; }
+    .update-page-title { font-size: 28px; font-weight: 800; color: #111; margin-bottom: 18px; }
 
-    .update-left-head {
-      flex: 1;
-      min-width: 480px;
-    }
+    .month-bar { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 12px; background: #fff; flex-wrap: wrap; }
+    .year-select { border: none; font-size: 14px; font-weight: 700; color: #111; padding-right: 10px; border-right: 1px solid #e5e7eb; margin-right: 4px; outline: none; }
+    .month-btn { border: none; background: transparent; padding: 6px 10px; font-size: 13px; font-weight: 500; color: #4b5563; border-radius: 6px; }
+    .month-btn.active { color: #2563eb; font-weight: 700; border-bottom: 2px solid #2563eb; border-radius: 0; }
 
-    .update-page-title {
-      font-size: 28px;
-      font-weight: 800;
-      color: #111;
-      margin-bottom: 18px;
-    }
+    .update-stats { margin-top: 12px; font-size: 12.5px; color: #4b5563; display: flex; gap: 12px; flex-wrap: wrap; }
+    .update-stats span strong { color: #2563eb; font-weight: 700; }
 
-    .month-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 6px 12px;
-      background: #fff;
-      flex-wrap: wrap;
-    }
+    .curating-box { display: flex; align-items: stretch; gap: 12px; flex-shrink: 0; }
+    .curating-info { width: 110px; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0; }
+    .curating-info-title { font-size: 18px; font-weight: 700; color: #111; }
+    .curating-info-desc { font-size: 11.5px; color: #6b7280; line-height: 1.4; border-top: 1px solid #222; padding-top: 8px; }
+    .curating-card { width: 165px; height: 112px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #64748b; }
 
-    .year-select {
-      border: none;
-      font-size: 14px;
-      font-weight: 700;
-      color: #111;
-      padding-right: 10px;
-      border-right: 1px solid #e5e7eb;
-      margin-right: 4px;
-      outline: none;
-      cursor: pointer;
-    }
+    .update-body { display: flex; gap: 24px; align-items: flex-start; }
+    .update-week-sidebar { width: 185px; flex-shrink: 0; background: #f4f7fc; border-radius: 8px; padding: 18px 14px; }
+    .week-title { font-size: 14px; font-weight: 700; color: #2563eb; margin-bottom: 4px; }
+    .week-date { font-size: 11px; color: #6b7280; padding-bottom: 12px; border-bottom: 1px solid #dbe4f3; margin-bottom: 12px; }
+    .week-list { display: flex; flex-direction: column; gap: 9px; }
+    .week-list li { font-size: 12px; color: #4b5563; cursor: pointer; }
 
-    .month-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #4b5563;
-      border-radius: 6px;
-    }
+    .update-grid { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    .update-thumb { width: 100%; aspect-ratio: 1 / 0.92; margin-bottom: 10px; }
+    .update-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .update-name { font-size: 13.5px; font-weight: 700; color: #111; margin-bottom: 3px; }
+    .update-sub { font-size: 11.5px; color: #6b7280; }
+    .copy-icon-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e5e7eb; background: #f9fafb; color: #6b7280; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    .month-btn:hover { background: #f3f4f6; }
-
-    .month-btn.active {
-      color: #2563eb;
-      font-weight: 700;
-      border-bottom: 2px solid #2563eb;
-      border-radius: 0;
-    }
-
-    .update-stats {
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: #4b5563;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .update-stats span strong {
-      color: #2563eb;
-      font-weight: 700;
-    }
-
-    .curating-box {
-      display: flex;
-      align-items: stretch;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .curating-info {
-      width: 110px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 4px 0;
-    }
-
-    .curating-info-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #111;
-    }
-
-    .curating-info-desc {
-      font-size: 11.5px;
-      color: #6b7280;
-      line-height: 1.4;
-      border-top: 1px solid #222;
-      padding-top: 8px;
-    }
-
-    .curating-card {
-      width: 165px;
-      height: 112px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #64748b;
-      cursor: pointer;
-    }
-
-    .curating-card:hover {
-      background: #f1f5f9;
-    }
-
-    .update-body {
-      display: flex;
-      gap: 24px;
-      align-items: flex-start;
-    }
-
-    .update-week-sidebar {
-      width: 185px;
-      flex-shrink: 0;
-      background: #f4f7fc;
-      border-radius: 8px;
-      padding: 18px 14px;
-    }
-
-    .week-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #2563eb;
-      margin-bottom: 4px;
-    }
-
-    .week-date {
-      font-size: 11px;
-      color: #6b7280;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #dbe4f3;
-      margin-bottom: 12px;
-    }
-
-    .week-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .week-list li {
-      font-size: 12px;
-      color: #4b5563;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .week-list li:hover {
-      color: #2563eb;
-      font-weight: 600;
-    }
-
-    .update-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
-    }
-
-    .update-card {
-      cursor: pointer;
-    }
-
-    .update-thumb {
-      width: 100%;
-      aspect-ratio: 1 / 0.92;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: #94a3b8;
-      margin-bottom: 10px;
-      transition: background 0.15s;
-    }
-
-    .update-card:hover .update-thumb {
-      background: #f1f5f9;
-    }
-
-    .update-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .update-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #111;
-      margin-bottom: 3px;
-    }
-
-    .update-sub {
-      font-size: 11.5px;
-      color: #6b7280;
-    }
-
-    .copy-icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-      color: #6b7280;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 1200px) {
-      .cards-grid.cols-5, .update-grid, .home-grid-5 { grid-template-columns: repeat(4, 1fr); }
-      .home-grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .curating-box { width: 100%; }
+    @media (max-width: 1100px) {
+      .license-table { grid-template-columns: repeat(3, 1fr); }
+      .benefit-strip { grid-template-columns: repeat(2, 1fr); }
+      .new-update-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .new-update-tall { grid-row: auto; }
+      .rec-best-grid { grid-template-columns: 1fr; }
+      .free-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 960px) {
       .sidebar, .update-week-sidebar, .lnb-toggle-btn { display: none; }
-      .cards-grid.cols-5, .cards-grid.cols-4, .update-grid, .home-grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .home-hero-grid { grid-template-columns: 1fr; }
+      .cards-grid.cols-5, .cards-grid.cols-4, .update-grid { grid-template-columns: repeat(3, 1fr); }
       .gnb-list { gap: 18px; }
     }
   </style>
@@ -978,18 +786,17 @@
   <header class="header">
     <div class="header-inner">
       <div class="header-top">
-        <!-- 3. 로고 클릭 시 https://online234.github.io/GNB/ 이동 -->
         <a href="https://online234.github.io/GNB/" class="logo-link" title="메인페이지로 이동">
           <img src="https://www.iclickart.co.kr/resource/images/main/renewal/2024/logo.png" alt="iclickart" />
         </a>
 
         <div class="search-bar">
           <select class="search-select" id="headerCategorySelect" aria-label="카테고리 선택">
-            <option value="통합검색">통합검색</option>
+            <option value="통합검색">콘텐츠 전체</option>
             <option value="일러스트">일러스트</option>
             <option value="아이콘">아이콘</option>
             <option value="포토">포토</option>
-            <option value="그래픽">그래픽</option>
+            <option value="그래픽">편집·CG</option>
             <option value="템플릿">템플릿</option>
             <option value="폰트">폰트</option>
             <option value="영상">영상</option>
@@ -1054,7 +861,7 @@
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="그래픽" data-view="search">그래픽</a>
+            <a href="#" class="gnb-link" data-menu="그래픽" data-view="search">편집·CG</a>
             <ul class="gnb-dropdown">
               <li><a href="#" data-menu="그래픽" data-sub="편집이미지" data-view="search">편집이미지</a></li>
               <li><a href="#" data-menu="그래픽" data-sub="3D" data-view="search">3D</a></li>
@@ -1069,6 +876,10 @@
               <li><a href="#" data-menu="템플릿" data-sub="배너·현수막" data-view="search">배너·현수막</a></li>
               <li><a href="#" data-menu="템플릿" data-sub="PPT" data-view="search">PPT</a></li>
             </ul>
+          </li>
+
+          <li class="gnb-item">
+            <a href="#" class="gnb-link" data-menu="AI 콘텐츠" data-view="search">AI 콘텐츠</a>
           </li>
 
           <li class="gnb-item">
@@ -1110,36 +921,108 @@
 
   <!-- ==================== 0) 본 메인 페이지 뷰 ==================== -->
   <main class="home-view" id="homeView">
-    <section class="hero-banner">
-      <span class="hero-badge">MAIN BANNER SAMPLE</span>
-      <h1 class="hero-title">아이클릭아트 메인 페이지 개편 예시</h1>
-      <p class="hero-desc">상단 GNB 메뉴를 클릭하면 각 카테고리 검색결과 또는 업데이트 화면으로 전환됩니다.</p>
+    <!-- 상단 3단 히어로 배너 -->
+    <section class="home-hero-grid">
+      <div class="home-hero-card">
+        <div class="sample-box">
+          <span class="sample-tag">TEMPLATE BANNER</span>
+          <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 01</strong>
+          <span class="sample-sub">HERO SLIDE PREVIEW</span>
+        </div>
+      </div>
+      <div class="home-hero-card">
+        <div class="sample-box">
+          <span class="sample-tag">EDITORIAL BANNER</span>
+          <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 02</strong>
+          <span class="sample-sub">HERO SLIDE PREVIEW</span>
+        </div>
+      </div>
+      <div class="home-hero-card">
+        <div class="sample-box">
+          <span class="sample-tag">ILLUSTRATION BANNER</span>
+          <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 03</strong>
+          <span class="sample-sub">HERO SLIDE PREVIEW</span>
+        </div>
+      </div>
     </section>
 
-    <div class="keyword-row">
-      <button type="button" class="keyword-chip">#설날</button>
-      <button type="button" class="keyword-chip">#배너</button>
-      <button type="button" class="keyword-chip">#3D아이콘</button>
-      <button type="button" class="keyword-chip">#PPT템플릿</button>
-      <button type="button" class="keyword-chip">#AI일러스트</button>
-      <button type="button" class="keyword-chip">#비즈니스</button>
-      <button type="button" class="keyword-chip">#모션그래픽</button>
+    <!-- 라이선스 요약 바 -->
+    <section class="license-table" aria-label="라이선스 가격 요약">
+      <div class="license-col"><div class="license-name">유튜브<br/>라이선스</div><div class="license-strike">180,000원</div><div class="license-price">50% 90,000원</div></div>
+      <div class="license-col"><div class="license-name">스탠다드<br/>자사</div><div class="license-strike">385,000원</div><div class="license-price">20% 308,000원</div></div>
+      <div class="license-col"><div class="license-name">스탠다드<br/>단체(납품)</div><div class="license-strike">495,000원</div><div class="license-price">20% 396,000원</div></div>
+      <div class="license-col"><div class="license-name">프리미엄<br/>실사(웹·납품)</div><div class="license-strike">880,000원</div><div class="license-price">20% 704,000원</div></div>
+      <div class="license-col"><div class="license-name">프리미엄<br/>종합기관(자사)</div><div class="license-strike">1,100,000원</div><div class="license-price">20% 880,000원</div></div>
+      <div class="license-col"><div class="license-name">프리미엄<br/>종합기관(납품)</div><div class="license-strike">1,320,000원</div><div class="license-price">20% 1,056,000원</div></div>
+      <div class="license-col"><div class="license-name">프리미엄<br/>확장</div><div class="license-strike">&nbsp;</div><div class="license-price" style="color:#475569;">별도 협의</div></div>
+      <div class="license-col"><div class="license-name">정액 라이선스</div><div class="license-price">50% 이미지1년<br/>50% 이미지별종</div></div>
+      <div class="license-col"><div class="license-name">스쿨팩</div><div class="license-strike">550,000원</div><div class="license-price">20% 440,000원</div></div>
+    </section>
+
+    <div class="benefit-strip">
+      <div class="benefit-item">무제한 다운로드</div>
+      <div class="benefit-item">콘텐츠 업데이트</div>
+      <div class="benefit-item">출력물 영구 재사용</div>
+      <div class="benefit-item">동시접속 발급·다운</div>
+      <div class="benefit-item">폰트 무료이용 계정</div>
+      <div class="benefit-item">동영상·음원 원가</div>
+      <div class="benefit-item">외주·용역 패키지</div>
     </div>
 
+    <!-- 신규 업데이트 -->
     <section class="home-section">
-      <div class="home-section-head">
-        <h2 class="home-section-title">이번 주 추천 큐레이션</h2>
-        <button type="button" class="home-more-btn" id="goUpdateBtn">더보기 ›</button>
+      <h2 class="home-section-title">신규 업데이트</h2>
+      <div class="new-update-grid" id="newUpdateGrid"></div>
+      <div class="dots-indicator">
+        <span class="dot-bar"></span>
+        <span class="dot-bar"></span>
+        <span class="dot-bar active"></span>
+        <span class="dot-bar"></span>
       </div>
-      <div class="home-grid-4" id="homeCurationGrid"></div>
     </section>
 
-    <section class="home-section">
-      <div class="home-section-head">
-        <h2 class="home-section-title">인기 콘텐츠</h2>
-        <button type="button" class="home-more-btn" id="goSearchBtn">전체보기 ›</button>
+    <!-- 추천 콘텐츠 & 베스트 테마 -->
+    <section class="home-section rec-best-grid">
+      <div>
+        <h2 class="home-section-title">추천 콘텐츠</h2>
+        <div class="rec-main-card">
+          <div class="sample-box">
+            <span class="sample-tag">FEATURED CONTENT</span>
+            <strong style="font-size:15px; color:#1e293b;">추천 콘텐츠 메인 예시</strong>
+          </div>
+        </div>
+        <div class="rec-sub-grid" id="recSubGrid"></div>
       </div>
-      <div class="home-grid-5" id="homePopularGrid"></div>
+
+      <div>
+        <div class="best-head">
+          <h2 class="home-section-title">베스트 테마</h2>
+          <div style="display:flex; gap:4px;">
+            <span class="dot-bar"></span>
+            <span class="dot-bar active"></span>
+          </div>
+        </div>
+        <div class="best-grid" id="bestThemeGrid"></div>
+      </div>
+    </section>
+
+    <!-- 웰컴 배너 -->
+    <div class="welcome-banner">
+      <span class="sample-tag">WELCOME BENEFIT</span>
+      <span>쉽게 구분해서 사용하는 인물 콘텐츠 · 의료 성형 뷰티 사용 가이드 예시</span>
+    </div>
+
+    <!-- 무료 콘텐츠 -->
+    <section class="home-section">
+      <h2 class="home-section-title">무료 콘텐츠</h2>
+      <div class="free-tabs" id="freeTabs">
+        <button type="button" class="free-tab active" data-tab="주간무료이미지">주간무료이미지</button>
+        <button type="button" class="free-tab" data-tab="무료PPT">무료PPT</button>
+        <button type="button" class="free-tab" data-tab="무료폰트">무료폰트</button>
+        <button type="button" class="free-tab" data-tab="웹메이커">웹메이커</button>
+        <button type="button" class="free-tab" data-tab="한국관광공사">한국관광공사</button>
+      </div>
+      <div class="free-grid" id="freeGrid"></div>
     </section>
   </main>
 
@@ -1149,38 +1032,14 @@
       <div class="sidebar-section">
         <div class="sidebar-heading">⌄ 콘텐츠 검색 결과</div>
         <div class="check-list">
-          <div class="check-item active">
-            <label><input type="checkbox" checked /> 모든 콘텐츠</label>
-            <span class="check-count">21,848</span>
-          </div>
-          <div class="check-item">
-            <label><input type="checkbox" /> 일러스트</label>
-            <span class="check-count">0</span>
-          </div>
-          <div class="check-item">
-            <label><input type="checkbox" /> 아이콘</label>
-            <span class="check-count">21,848</span>
-          </div>
-          <div class="check-item">
-            <label><input type="checkbox" /> 포토</label>
-            <span class="check-count">0</span>
-          </div>
-          <div class="check-item">
-            <label><input type="checkbox" /> 그래픽</label>
-            <span class="check-count">0</span>
-          </div>
-          <div class="check-item">
-            <label><input type="checkbox" /> 템플릿</label>
-            <span class="check-count">0</span>
-          </div>
-          <div class="check-item">
-            <label><input type="checkbox" /> 폰트</label>
-            <span class="check-count">0</span>
-          </div>
-          <div class="check-item">
-            <label><input type="checkbox" /> 영상</label>
-            <span class="check-count">0</span>
-          </div>
+          <div class="check-item active"><label><input type="checkbox" checked /> 모든 콘텐츠</label><span class="check-count">21,848</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 일러스트</label><span class="check-count">0</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 아이콘</label><span class="check-count">21,848</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 포토</label><span class="check-count">0</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 그래픽</label><span class="check-count">0</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 템플릿</label><span class="check-count">0</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 폰트</label><span class="check-count">0</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 영상</label><span class="check-count">0</span></div>
         </div>
       </div>
 
@@ -1227,39 +1086,15 @@
 
       <div class="toolbar">
         <div class="toolbar-left">
-          <select class="filter-select highlight">
-            <option>결과 내 재검색</option>
-          </select>
-          <select class="filter-select">
-            <option>파일 형식</option>
-            <option>AI / EPS</option>
-            <option>PNG</option>
-            <option>SVG</option>
-          </select>
-          <select class="filter-select">
-            <option>이미지 방향</option>
-            <option>가로형</option>
-            <option>세로형</option>
-            <option>정방형</option>
-          </select>
-          <select class="filter-select">
-            <option>인물 검색</option>
-            <option>인물 포함</option>
-            <option>인물 제외</option>
-          </select>
+          <select class="filter-select highlight"><option>결과 내 재검색</option></select>
+          <select class="filter-select"><option>파일 형식</option><option>AI / EPS</option><option>PNG</option><option>SVG</option></select>
+          <select class="filter-select"><option>이미지 방향</option><option>가로형</option><option>세로형</option><option>정방형</option></select>
+          <select class="filter-select"><option>인물 검색</option><option>인물 포함</option><option>인물 제외</option></select>
         </div>
 
         <div class="toolbar-right">
-          <select class="filter-select">
-            <option>추천순</option>
-            <option>최신순</option>
-            <option>인기순</option>
-          </select>
-          <select class="filter-select">
-            <option>50개보기</option>
-            <option>100개보기</option>
-            <option>30개보기</option>
-          </select>
+          <select class="filter-select"><option>추천순</option><option>최신순</option><option>인기순</option></select>
+          <select class="filter-select"><option>50개보기</option><option>100개보기</option><option>30개보기</option></select>
           <div class="grid-switcher">
             <button type="button" class="grid-btn" data-cols="3" title="3열 보기">⊞</button>
             <button type="button" class="grid-btn" data-cols="4" title="4열 보기">▤</button>
@@ -1284,30 +1119,18 @@
       <div class="update-left-head">
         <h1 class="update-page-title" id="updatePageTitle">업데이트</h1>
         <div class="month-bar">
-          <select class="year-select" aria-label="연도 선택">
-            <option>2026</option>
-            <option>2025</option>
-          </select>
-          <button type="button" class="month-btn">1월</button>
-          <button type="button" class="month-btn">2월</button>
-          <button type="button" class="month-btn">3월</button>
-          <button type="button" class="month-btn">4월</button>
-          <button type="button" class="month-btn">5월</button>
-          <button type="button" class="month-btn">6월</button>
-          <button type="button" class="month-btn">7월</button>
-          <button type="button" class="month-btn">8월</button>
-          <button type="button" class="month-btn">9월</button>
-          <button type="button" class="month-btn">10월</button>
-          <button type="button" class="month-btn">11월</button>
-          <button type="button" class="month-btn active">12월</button>
+          <select class="year-select" aria-label="연도 선택"><option>2026</option><option>2025</option></select>
+          <button type="button" class="month-btn">1월</button><button type="button" class="month-btn">2월</button>
+          <button type="button" class="month-btn">3월</button><button type="button" class="month-btn">4월</button>
+          <button type="button" class="month-btn">5월</button><button type="button" class="month-btn">6월</button>
+          <button type="button" class="month-btn">7월</button><button type="button" class="month-btn">8월</button>
+          <button type="button" class="month-btn">9월</button><button type="button" class="month-btn">10월</button>
+          <button type="button" class="month-btn">11월</button><button type="button" class="month-btn active">12월</button>
         </div>
         <div class="update-stats">
-          <span>전체 <strong>11,682</strong>컷</span>
-          <span>일러스트 <strong>6,372</strong>컷</span>
-          <span>아이콘 <strong>49</strong>컷</span>
-          <span>편집이미지 <strong>4,123</strong>컷</span>
-          <span>템플릿 <strong>883</strong>컷</span>
-          <span>동영상 <strong>255</strong>컷</span>
+          <span>전체 <strong>11,682</strong>컷</span><span>일러스트 <strong>6,372</strong>컷</span>
+          <span>아이콘 <strong>49</strong>컷</span><span>편집이미지 <strong>4,123</strong>컷</span>
+          <span>템플릿 <strong>883</strong>컷</span><span>동영상 <strong>255</strong>컷</span>
         </div>
       </div>
 
@@ -1327,21 +1150,11 @@
         <div class="week-title">12월 5주 업데이트</div>
         <div class="week-date">12.27 ~ 01.02</div>
         <ul class="week-list">
-          <li>· 테마 예시 01</li>
-          <li>· 테마 예시 02</li>
-          <li>· 테마 예시 03</li>
-          <li>· 테마 예시 04</li>
-          <li>· 테마 예시 05</li>
-          <li>· 테마 예시 06</li>
-          <li>· 테마 예시 07</li>
-          <li>· 테마 예시 08</li>
-          <li>· 테마 예시 09</li>
-          <li>· 테마 예시 10</li>
-          <li>· 테마 예시 11</li>
-          <li>· 테마 예시 12</li>
+          <li>· 테마 예시 01</li><li>· 테마 예시 02</li><li>· 테마 예시 03</li><li>· 테마 예시 04</li>
+          <li>· 테마 예시 05</li><li>· 테마 예시 06</li><li>· 테마 예시 07</li><li>· 테마 예시 08</li>
+          <li>· 테마 예시 09</li><li>· 테마 예시 10</li><li>· 테마 예시 11</li><li>· 테마 예시 12</li>
         </ul>
       </aside>
-
       <div class="update-grid" id="updateGrid"></div>
     </div>
   </section>
@@ -1352,51 +1165,74 @@
     const updateView = document.getElementById('updateView');
     const cardsGrid = document.getElementById('cardsGrid');
     const updateGrid = document.getElementById('updateGrid');
-    const homeCurationGrid = document.getElementById('homeCurationGrid');
-    const homePopularGrid = document.getElementById('homePopularGrid');
     const lnbToggleBtn = document.getElementById('lnbToggleBtn');
     const mainSidebar = document.getElementById('mainSidebar');
     const lnbIconOpen = document.getElementById('lnbIconOpen');
     const lnbIconClosed = document.getElementById('lnbIconClosed');
 
     const imgIconSvg = `
-      <svg class="placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
         <circle cx="8.5" cy="8.5" r="1.5"></circle>
         <polyline points="21 15 16 10 5 21"></polyline>
       </svg>
     `;
 
-    function makeCardHtml(label, index) {
+    function sampleBoxHtml(tag, sub = '') {
       return `
-        <article class="card">
-          <div class="card-preview">
-            ${imgIconSvg}
-            <div class="card-preview-label">CONTENT SAMPLE</div>
-            <div class="card-preview-sub">${label} · ${String(index).padStart(2, '0')}</div>
-          </div>
-        </article>
+        <div class="sample-box">
+          ${imgIconSvg}
+          <span class="sample-tag">${tag}</span>
+          ${sub ? `<span class="sample-sub">${sub}</span>` : ''}
+        </div>
       `;
     }
 
-    // 메인 페이지 카드 렌더링
-    homeCurationGrid.innerHTML = Array.from({ length: 4 }, (_, i) => makeCardHtml('CURATION', i + 1)).join('');
-    homePopularGrid.innerHTML = Array.from({ length: 10 }, (_, i) => makeCardHtml('POPULAR', i + 1)).join('');
+    // 메인 페이지 섹션 렌더링
+    document.getElementById('newUpdateGrid').innerHTML = `
+      <div class="new-update-tall">${sampleBoxHtml('NEW UPDATE 01', 'FEATURED SET')}</div>
+      <div>${sampleBoxHtml('NEW UPDATE 02', 'KOREA / LINE')}</div>
+      <div>${sampleBoxHtml('NEW UPDATE 03', 'PROMO / 3D')}</div>
+      <div>${sampleBoxHtml('NEW UPDATE 04', 'LIVING / OBJECT')}</div>
+      <div>${sampleBoxHtml('NEW UPDATE 05', 'ILLUSTRATION')}</div>
+    `;
+
+    document.getElementById('recSubGrid').innerHTML = Array.from({ length: 3 }, (_, i) =>
+      `<div class="rec-sub-card">${sampleBoxHtml('SUB ' + (i + 1))}</div>`
+    ).join('');
+
+    document.getElementById('bestThemeGrid').innerHTML = Array.from({ length: 4 }, (_, i) =>
+      `<div class="best-card">${sampleBoxHtml('BEST THEME 0' + (i + 1), 'SEASON / ISSUE')}</div>`
+    ).join('');
+
+    function renderFreeGrid(tabName = '주간무료이미지') {
+      document.getElementById('freeGrid').innerHTML = Array.from({ length: 5 }, (_, i) =>
+        `<div class="free-card">${sampleBoxHtml(tabName, 'SAMPLE #' + (i + 1))}</div>`
+      ).join('');
+    }
+    renderFreeGrid();
+
+    document.querySelectorAll('.free-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.free-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFreeGrid(btn.dataset.tab);
+      });
+    });
 
     // 검색결과 카드 렌더링
     function renderSearchCards(menuLabel = '아이콘', subLabel = '') {
       const displayLabel = subLabel || menuLabel;
-      cardsGrid.innerHTML = Array.from({ length: 15 }, (_, i) => makeCardHtml(displayLabel, i + 1)).join('');
+      cardsGrid.innerHTML = Array.from({ length: 15 }, (_, i) =>
+        `<article class="card">${sampleBoxHtml('CONTENT SAMPLE', `${displayLabel} · ${String(i + 1).padStart(2, '0')}`)}</article>`
+      ).join('');
     }
 
-    // 업데이트 / 큐레이션 카드 렌더링
+    // 업데이트 카드 렌더링
     function renderUpdateCards(label = '샘플 콘텐츠') {
       updateGrid.innerHTML = Array.from({ length: 10 }, (_, i) => `
         <article class="update-card">
-          <div class="update-thumb">
-            ${imgIconSvg}
-            <span style="font-size:10.5px; font-weight:600; letter-spacing:0.1em; color:#64748b;">CONTENT SAMPLE</span>
-          </div>
+          <div class="update-thumb">${sampleBoxHtml('SAMPLE IMAGE', `${label} ${String(i + 1).padStart(2, '0')}`)}</div>
           <div class="update-meta">
             <div>
               <div class="update-name">${label} ${String(i + 1).padStart(2, '0')}</div>
@@ -1436,7 +1272,6 @@
       }
     }
 
-    // GNB 클릭 시 화면 전환
     document.querySelectorAll('.gnb-link, .gnb-dropdown a').forEach(el => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1452,18 +1287,12 @@
       });
     });
 
-    // 메인 페이지 더보기 / 전체보기 버튼 연결
-    document.getElementById('goUpdateBtn').addEventListener('click', () => showView('update', '업데이트', '큐레이션'));
-    document.getElementById('goSearchBtn').addEventListener('click', () => showView('search', '아이콘', ''));
-
-    // LNB 토글 버튼 동작
     lnbToggleBtn.addEventListener('click', () => {
       const isCollapsed = mainSidebar.classList.toggle('collapsed');
       lnbIconOpen.style.display = isCollapsed ? 'none' : 'block';
       lnbIconClosed.style.display = isCollapsed ? 'block' : 'none';
     });
 
-    // 그리드 열 수 전환 (3 / 4 / 5)
     document.querySelectorAll('.grid-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.grid-btn').forEach(b => b.classList.remove('active'));
@@ -1472,7 +1301,6 @@
       });
     });
 
-    // 월 선택 버튼 활성화
     document.querySelectorAll('.month-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
