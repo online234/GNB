@@ -666,17 +666,6 @@
       min-width: 176px;
     }
 
-    .sidebar-heading {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #222;
-      margin-bottom: 14px;
-      cursor: pointer;
-    }
-
     .check-list {
       display: flex;
       flex-direction: column;
@@ -1257,7 +1246,6 @@
   <div class="main-layout" id="searchView">
     <aside class="sidebar" id="mainSidebar">
       <div class="sidebar-section">
-        <div class="sidebar-heading">콘텐츠 검색 결과</div>
         <div class="check-list">
           <div class="check-item active"><label><input type="checkbox" checked /> 모든 콘텐츠</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 일러스트</label><span class="check-count">0</span></div>
@@ -1271,7 +1259,6 @@
       </div>
 
       <div class="sidebar-section">
-        <div class="sidebar-heading" id="sidebarCategoryTitle">아이콘</div>
         <div class="lnb-cat-title">카테고리</div>
         <div class="cat-list">
           <div class="cat-group">
@@ -1638,7 +1625,6 @@
         searchView.style.display = 'flex';
         const displayTarget = sub || menu;
         document.getElementById('resultTitle').innerHTML = `[${menu}] 검색결과 <span>${displayTarget}</span>`;
-        document.getElementById('sidebarCategoryTitle').textContent = `⌄ ${menu}`;
         renderSearchCards(menu, sub);
       } else {
         homeView.style.display = 'block';
