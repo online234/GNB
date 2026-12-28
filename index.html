@@ -51,10 +51,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 80px;
+      height: 86px;
       gap: 24px;
     }
 
+    /* 1. 로고 사이즈 축소 */
     .logo-link {
       display: flex;
       align-items: center;
@@ -62,11 +63,12 @@
     }
 
     .logo-link img {
-      height: 30px;
+      height: 24px;
       width: auto;
       display: block;
     }
 
+    /* 6. 검색창 아래로 내림 */
     .search-bar {
       flex: 1;
       max-width: 680px;
@@ -77,6 +79,7 @@
       align-items: center;
       padding: 0 18px 0 22px;
       background: #fff;
+      margin-top: 12px;
     }
 
     .search-select {
@@ -235,19 +238,21 @@
       line-height: 1;
     }
 
+    /* 5. GNB 하단 분류 가운데 정렬 */
     .gnb-dropdown {
       display: none;
       position: absolute;
       top: calc(100% + 1px);
       left: 50%;
       transform: translateX(-50%);
-      min-width: 144px;
+      min-width: 140px;
       background-color: #fff;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
       padding: 8px 0;
       z-index: 200;
+      text-align: center;
     }
 
     .gnb-item:hover .gnb-dropdown {
@@ -256,11 +261,12 @@
 
     .gnb-dropdown li a {
       display: block;
-      padding: 9px 18px;
+      padding: 9px 16px;
       font-size: 13.5px;
       font-weight: 500;
       color: #4b5563;
       white-space: nowrap;
+      text-align: center;
       transition: background-color 0.15s, color 0.15s;
     }
 
@@ -275,16 +281,54 @@
       max-width: 1600px;
       margin: 0 auto;
       display: flex;
-      min-height: calc(100vh - 131px);
+      min-height: calc(100vh - 137px);
+      position: relative;
     }
 
-    /* 좌측 사이드바 */
+    /* 좌측 LNB 사이드바 */
     .sidebar {
       width: 210px;
       flex-shrink: 0;
       border-right: 1px solid #eceef1;
       padding: 22px 16px;
       background-color: #fff;
+      transition: width 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
+      position: relative;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      border-right: none;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    /* 7. LNB 플로팅 토글 버튼 (첨부 2번 파란 원형 아이콘) */
+    .lnb-toggle-btn {
+      position: fixed;
+      top: 158px;
+      left: 192px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background-color: #5b84e8;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(91, 132, 232, 0.35);
+      z-index: 150;
+      transition: left 0.2s ease, background-color 0.15s;
+    }
+
+    .lnb-toggle-btn:hover {
+      background-color: #466ed6;
+    }
+
+    .lnb-toggle-btn.collapsed {
+      left: 12px;
     }
 
     .sidebar-section {
@@ -347,7 +391,6 @@
       color: #4b7cf3;
     }
 
-    /* 카테고리 / 업데이트 탭 */
     .pill-tabs {
       display: flex;
       background: #f3f4f6;
@@ -365,7 +408,6 @@
       font-weight: 600;
       color: #6b7280;
       border-radius: 999px;
-      transition: all 0.15s;
     }
 
     .pill-tab.active {
@@ -391,7 +433,6 @@
       font-size: 12.5px;
       color: #374151;
       text-align: left;
-      transition: background 0.15s, color 0.15s;
     }
 
     .cat-btn:hover {
@@ -498,14 +539,8 @@
       border-right: 1px solid #e5e7eb;
     }
 
-    .grid-btn:last-child {
-      border-right: none;
-    }
-
-    .grid-btn.active {
-      background: #f3f4f6;
-      color: #111;
-    }
+    .grid-btn:last-child { border-right: none; }
+    .grid-btn.active { background: #f3f4f6; color: #111; }
 
     .pagination-mini {
       display: flex;
@@ -534,38 +569,30 @@
       font-size: 14px;
     }
 
-    /* 카드 그리드 */
+    /* 일반 미리보기 카드 그리드 */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 14px;
     }
 
-    .cards-grid.cols-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .cards-grid.cols-4 {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .cards-grid.cols-5 {
-      grid-template-columns: repeat(5, 1fr);
-    }
+    .cards-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .cards-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
 
     .card {
       position: relative;
       aspect-ratio: 1 / 1;
       border: 1px solid #e5e7eb;
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
-      background: #fff;
+      background: #f5f6f8;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s;
     }
 
     .card:hover {
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
       transform: translateY(-2px);
     }
 
@@ -578,190 +605,278 @@
       justify-content: center;
       padding: 16px;
       text-align: center;
-    }
-
-    .card-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(17, 24, 39, 0.72);
-      color: #fff;
-      font-size: 10.5px;
-      padding: 3px 7px;
-      border-radius: 4px;
-    }
-
-    .card-hover-actions {
-      position: absolute;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      opacity: 0;
-      transition: opacity 0.15s;
-      color: #fff;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .card:hover .card-hover-actions {
-      opacity: 1;
-    }
-
-    .card-hover-title {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .card-hover-btns {
-      display: flex;
-      gap: 6px;
-    }
-
-    .btn-mini {
-      border: none;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: #fff;
-      color: #222;
-    }
-
-    .btn-mini.primary {
-      background: #4b7cf3;
-      color: #fff;
-    }
-
-    /* 모달 */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 500;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #fff;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 680px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 20px;
       color: #6b7280;
     }
 
-    .modal-body {
-      padding: 24px;
+    .card-preview-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .card-preview-sub {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    /* ==================== 업데이트 페이지 전용 뷰 ==================== */
+    .update-view {
+      display: none;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    .update-top-bar {
       display: flex;
-      gap: 24px;
-      align-items: center;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      margin-bottom: 28px;
       flex-wrap: wrap;
     }
 
-    .modal-preview {
-      width: 280px;
-      height: 280px;
+    .update-left-head {
+      flex: 1;
+      min-width: 480px;
+    }
+
+    .update-page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 18px;
+    }
+
+    .month-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
+      padding: 6px 12px;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    .year-select {
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+      padding-right: 10px;
+      border-right: 1px solid #e5e7eb;
+      margin-right: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .month-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4b5563;
+      border-radius: 6px;
+    }
+
+    .month-btn:hover { background: #f3f4f6; }
+
+    .month-btn.active {
+      color: #2563eb;
+      font-weight: 700;
+      border-bottom: 2px solid #2563eb;
+      border-radius: 0;
+    }
+
+    .update-stats {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #4b5563;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .update-stats span strong {
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    /* 4. Curating 미리보기 예시 영역 */
+    .curating-box {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .curating-info {
+      width: 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .curating-info-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .curating-info-desc {
+      font-size: 11.5px;
+      color: #6b7280;
+      line-height: 1.4;
+      border-top: 1px solid #222;
+      padding-top: 8px;
+    }
+
+    .curating-card {
+      width: 165px;
+      height: 112px;
+      border-radius: 10px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4b5563;
+      cursor: pointer;
+    }
+
+    .curating-card:hover {
+      background: #e5e7eb;
+    }
+
+    /* 업데이트 하단 2단 영역 */
+    .update-body {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .update-week-sidebar {
+      width: 185px;
+      flex-shrink: 0;
+      background: #f4f7fc;
+      border-radius: 8px;
+      padding: 18px 14px;
+    }
+
+    .week-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+
+    .week-date {
+      font-size: 11px;
+      color: #6b7280;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #dbe4f3;
+      margin-bottom: 12px;
+    }
+
+    .week-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .week-list li {
+      font-size: 12px;
+      color: #4b5563;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .week-list li:hover {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .update-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .update-card {
+      cursor: pointer;
+    }
+
+    .update-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 0.92;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #6b7280;
+      margin-bottom: 10px;
+      transition: background 0.15s;
+    }
+
+    .update-card:hover .update-thumb {
+      background: #e5e7eb;
+    }
+
+    .update-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .update-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 3px;
+    }
+
+    .update-sub {
+      font-size: 11.5px;
+      color: #6b7280;
+    }
+
+    .copy-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #6b7280;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      overflow: hidden;
     }
-
-    .modal-info {
-      flex: 1;
-      min-width: 200px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13.5px;
-      color: #4b5563;
-    }
-
-    .modal-info strong {
-      color: #111;
-    }
-
-    .modal-dl-btn {
-      margin-top: 12px;
-      padding: 11px 18px;
-      border: none;
-      border-radius: 8px;
-      background: #4b7cf3;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    /* 우측 하단 플로팅 버튼 */
-    .fab-wrap {
-      position: fixed;
-      right: 22px;
-      bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 300;
-    }
-
-    .fab-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-      font-size: 18px;
-    }
-
-    .fab-event { background: #14b8a6; }
-    .fab-chat { background: #6b8afd; }
-    .fab-top { background: #9ca3af; }
 
     @media (max-width: 1200px) {
-      .cards-grid.cols-5 { grid-template-columns: repeat(4, 1fr); }
+      .cards-grid.cols-5, .update-grid { grid-template-columns: repeat(4, 1fr); }
+      .curating-box { width: 100%; }
     }
 
     @media (max-width: 960px) {
-      .sidebar { display: none; }
-      .cards-grid.cols-5, .cards-grid.cols-4 { grid-template-columns: repeat(3, 1fr); }
-      .gnb-list { gap: 20px; }
+      .sidebar, .update-week-sidebar, .lnb-toggle-btn { display: none; }
+      .cards-grid.cols-5, .cards-grid.cols-4, .update-grid { grid-template-columns: repeat(3, 1fr); }
+      .gnb-list { gap: 18px; }
     }
   </style>
 </head>
@@ -808,98 +923,116 @@
 
       <nav class="gnb-wrap" aria-label="주요 메뉴">
         <ul class="gnb-list">
+          <!-- 2. 업데이트 하단 분류: 업데이트, 큐레이션 -->
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="업데이트">업데이트 <span class="badge-new">N</span></a>
+            <a href="#" class="gnb-link" data-menu="업데이트" data-view="update">업데이트 <span class="badge-new">N</span></a>
+            <ul class="gnb-dropdown">
+              <li><a href="#" data-menu="업데이트" data-sub="업데이트" data-view="update">업데이트</a></li>
+              <li><a href="#" data-menu="업데이트" data-sub="큐레이션" data-view="update">큐레이션</a></li>
+            </ul>
           </li>
 
           <li class="gnb-divider" aria-hidden="true"></li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="일러스트">일러스트</a>
+            <a href="#" class="gnb-link" data-menu="일러스트" data-view="search">일러스트</a>
             <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="일러스트" data-sub="국내 일러스트">국내 일러스트</a></li>
-              <li><a href="#" data-menu="일러스트" data-sub="해외 일러스트">해외 일러스트</a></li>
-              <li><a href="#" data-menu="일러스트" data-sub="캐릭터">캐릭터</a></li>
-              <li><a href="#" data-menu="일러스트" data-sub="AI 일러스트">AI 일러스트</a></li>
+              <li><a href="#" data-menu="일러스트" data-sub="국내 일러스트" data-view="search">국내 일러스트</a></li>
+              <li><a href="#" data-menu="일러스트" data-sub="해외 일러스트" data-view="search">해외 일러스트</a></li>
+              <li><a href="#" data-menu="일러스트" data-sub="캐릭터" data-view="search">캐릭터</a></li>
+              <li><a href="#" data-menu="일러스트" data-sub="AI 일러스트" data-view="search">AI 일러스트</a></li>
             </ul>
           </li>
 
           <li class="gnb-item active">
-            <a href="#" class="gnb-link" data-menu="아이콘">아이콘</a>
+            <a href="#" class="gnb-link" data-menu="아이콘" data-view="search">아이콘</a>
             <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="아이콘" data-sub="2D 아이콘">2D 아이콘</a></li>
-              <li><a href="#" data-menu="아이콘" data-sub="3D 아이콘">3D 아이콘</a></li>
+              <li><a href="#" data-menu="아이콘" data-sub="2D 아이콘" data-view="search">2D 아이콘</a></li>
+              <li><a href="#" data-menu="아이콘" data-sub="3D 아이콘" data-view="search">3D 아이콘</a></li>
             </ul>
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="포토">포토</a>
+            <a href="#" class="gnb-link" data-menu="포토" data-view="search">포토</a>
             <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="포토" data-sub="국내 포토">국내 포토</a></li>
-              <li><a href="#" data-menu="포토" data-sub="해외 포토">해외 포토</a></li>
-              <li><a href="#" data-menu="포토" data-sub="AI 포토">AI 포토</a></li>
+              <li><a href="#" data-menu="포토" data-sub="국내 포토" data-view="search">국내 포토</a></li>
+              <li><a href="#" data-menu="포토" data-sub="해외 포토" data-view="search">해외 포토</a></li>
+              <li><a href="#" data-menu="포토" data-sub="AI 포토" data-view="search">AI 포토</a></li>
             </ul>
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="그래픽">그래픽</a>
+            <a href="#" class="gnb-link" data-menu="그래픽" data-view="search">그래픽</a>
             <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="그래픽" data-sub="편집이미지">편집이미지</a></li>
-              <li><a href="#" data-menu="그래픽" data-sub="3D">3D</a></li>
-              <li><a href="#" data-menu="그래픽" data-sub="PNG">PNG</a></li>
+              <li><a href="#" data-menu="그래픽" data-sub="편집이미지" data-view="search">편집이미지</a></li>
+              <li><a href="#" data-menu="그래픽" data-sub="3D" data-view="search">3D</a></li>
+              <li><a href="#" data-menu="그래픽" data-sub="PNG" data-view="search">PNG</a></li>
             </ul>
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="템플릿">템플릿</a>
+            <a href="#" class="gnb-link" data-menu="템플릿" data-view="search">템플릿</a>
             <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="템플릿" data-sub="템플릿">템플릿</a></li>
-              <li><a href="#" data-menu="템플릿" data-sub="배너·현수막">배너·현수막</a></li>
-              <li><a href="#" data-menu="템플릿" data-sub="PPT">PPT</a></li>
+              <li><a href="#" data-menu="템플릿" data-sub="템플릿" data-view="search">템플릿</a></li>
+              <li><a href="#" data-menu="템플릿" data-sub="배너·현수막" data-view="search">배너·현수막</a></li>
+              <li><a href="#" data-menu="템플릿" data-sub="PPT" data-view="search">PPT</a></li>
             </ul>
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="폰트">폰트</a>
+            <a href="#" class="gnb-link" data-menu="폰트" data-view="search">폰트</a>
             <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="폰트" data-sub="한글 폰트">한글 폰트</a></li>
-              <li><a href="#" data-menu="폰트" data-sub="영문 폰트">영문 폰트</a></li>
-              <li><a href="#" data-menu="폰트" data-sub="딩벳">딩벳</a></li>
+              <li><a href="#" data-menu="폰트" data-sub="한글 폰트" data-view="search">한글 폰트</a></li>
+              <li><a href="#" data-menu="폰트" data-sub="영문 폰트" data-view="search">영문 폰트</a></li>
+              <li><a href="#" data-menu="폰트" data-sub="딩벳" data-view="search">딩벳</a></li>
             </ul>
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="영상">영상 <span class="badge-new">N</span></a>
+            <a href="#" class="gnb-link" data-menu="영상" data-view="search">영상 <span class="badge-new">N</span></a>
             <ul class="gnb-dropdown">
-              <li><a href="#" data-menu="영상" data-sub="프로모션 동영상">프로모션 동영상</a></li>
-              <li><a href="#" data-menu="영상" data-sub="모션그래픽">모션그래픽</a></li>
-              <li><a href="#" data-menu="영상" data-sub="AI 영상">AI 영상</a></li>
-              <li><a href="#" data-menu="영상" data-sub="AI 모션그래픽">AI 모션그래픽</a></li>
+              <li><a href="#" data-menu="영상" data-sub="프로모션 동영상" data-view="search">프로모션 동영상</a></li>
+              <li><a href="#" data-menu="영상" data-sub="모션그래픽" data-view="search">모션그래픽</a></li>
+              <li><a href="#" data-menu="영상" data-sub="AI 영상" data-view="search">AI 영상</a></li>
+              <li><a href="#" data-menu="영상" data-sub="AI 모션그래픽" data-view="search">AI 모션그래픽</a></li>
             </ul>
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="음원">음원</a>
+            <a href="#" class="gnb-link" data-menu="음원" data-view="search">음원</a>
           </li>
 
           <li class="gnb-divider" aria-hidden="true"></li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="무료콘텐츠">무료콘텐츠</a>
+            <a href="#" class="gnb-link" data-menu="무료콘텐츠" data-view="search">무료콘텐츠</a>
           </li>
 
           <li class="gnb-item">
-            <a href="#" class="gnb-link" data-menu="콘텐츠서비스">콘텐츠서비스</a>
+            <a href="#" class="gnb-link" data-menu="콘텐츠서비스" data-view="search">콘텐츠서비스</a>
           </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== GNB 하단 본문 영역 ==================== -->
-  <div class="main-layout">
-    <!-- 좌측 사이드바 -->
-    <aside class="sidebar">
+  <!-- 7. LNB 플로팅 토글 아이콘 (첨부 2번 파란 원형 아이콘) -->
+  <button type="button" class="lnb-toggle-btn" id="lnbToggleBtn" title="사이드바 접기/펼치기" aria-label="사이드바 토글">
+    <svg id="lnbIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+      <line x1="9" y1="4" x2="9" y2="20"></line>
+      <polyline points="15 10 13 12 15 14"></polyline>
+    </svg>
+    <svg id="lnbIconClosed" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+      <line x1="9" y1="4" x2="9" y2="20"></line>
+      <polyline points="13 10 15 12 13 14"></polyline>
+    </svg>
+  </button>
+
+  <!-- ==================== 1) 기본 검색결과 뷰 ==================== -->
+  <div class="main-layout" id="searchView">
+    <aside class="sidebar" id="mainSidebar">
       <div class="sidebar-section">
         <div class="sidebar-heading">⌄ 콘텐츠 검색 결과</div>
         <div class="check-list">
@@ -960,7 +1093,6 @@
       </div>
     </aside>
 
-    <!-- 우측 검색결과 영역 -->
     <main class="content-area">
       <div class="result-header">
         <button type="button" class="result-close-btn" title="초기화">✕</button>
@@ -968,7 +1100,6 @@
         <span class="result-count">(총 21,848컷)</span>
       </div>
 
-      <!-- 필터 & 정렬 툴바 -->
       <div class="toolbar">
         <div class="toolbar-left">
           <select class="filter-select highlight">
@@ -1018,118 +1149,170 @@
         </div>
       </div>
 
-      <!-- 미리보기 카드 그리드 -->
       <section class="cards-grid cols-5" id="cardsGrid"></section>
     </main>
   </div>
 
-  <!-- 상세 미리보기 모달 -->
-  <div class="modal-backdrop" id="previewModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title" id="modalTitle">미리보기</div>
-        <button type="button" class="modal-close" id="modalCloseBtn">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-preview" id="modalPreview"></div>
-        <div class="modal-info">
-          <div><strong>콘텐츠 번호:</strong> <span id="modalCode">ICA-2026-001</span></div>
-          <div><strong>분류:</strong> <span id="modalCat">아이콘 &gt; 2D 아이콘</span></div>
-          <div><strong>제공 형식:</strong> AI, EPS, PNG (투명배경)</div>
-          <div><strong>해상도:</strong> 3000 × 3000 px (300 DPI)</div>
-          <button type="button" class="modal-dl-btn" onclick="alert('예시 화면입니다. 실제 다운로드 기능은 연동되지 않았습니다.')">다운로드 (예시)</button>
+  <!-- ==================== 2) 업데이트 / 큐레이션 페이지 뷰 ==================== -->
+  <section class="update-view" id="updateView">
+    <div class="update-top-bar">
+      <div class="update-left-head">
+        <h1 class="update-page-title" id="updatePageTitle">업데이트</h1>
+        <div class="month-bar">
+          <select class="year-select" aria-label="연도 선택">
+            <option>2026</option>
+            <option>2025</option>
+          </select>
+          <button type="button" class="month-btn">1월</button>
+          <button type="button" class="month-btn">2월</button>
+          <button type="button" class="month-btn">3월</button>
+          <button type="button" class="month-btn">4월</button>
+          <button type="button" class="month-btn">5월</button>
+          <button type="button" class="month-btn">6월</button>
+          <button type="button" class="month-btn">7월</button>
+          <button type="button" class="month-btn">8월</button>
+          <button type="button" class="month-btn">9월</button>
+          <button type="button" class="month-btn">10월</button>
+          <button type="button" class="month-btn">11월</button>
+          <button type="button" class="month-btn active">12월</button>
+        </div>
+        <div class="update-stats">
+          <span>전체 <strong>11,682</strong>컷</span>
+          <span>일러스트 <strong>6,372</strong>컷</span>
+          <span>아이콘 <strong>49</strong>컷</span>
+          <span>편집이미지 <strong>4,123</strong>컷</span>
+          <span>템플릿 <strong>883</strong>컷</span>
+          <span>동영상 <strong>255</strong>컷</span>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- 우측 하단 플로팅 버튼 -->
-  <div class="fab-wrap">
-    <button type="button" class="fab-btn fab-event" title="이벤트">🎁</button>
-    <button type="button" class="fab-btn fab-chat" title="챗봇 문의">💬</button>
-    <button type="button" class="fab-btn fab-top" title="맨 위로" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
-  </div>
+      <!-- 4. Curating 미리보기 예시 -->
+      <div class="curating-box">
+        <div class="curating-info">
+          <div class="curating-info-title">Curating</div>
+          <div class="curating-info-desc">미리보기 예시<br />큐레이션 영역</div>
+        </div>
+        <div class="curating-card">미리보기 예시 1</div>
+        <div class="curating-card">미리보기 예시 2</div>
+        <div class="curating-card">미리보기 예시 3</div>
+      </div>
+    </div>
+
+    <div class="update-body">
+      <aside class="update-week-sidebar">
+        <div class="week-title">12월 5주 업데이트</div>
+        <div class="week-date">12.27 ~ 01.02</div>
+        <ul class="week-list">
+          <li>· 미리보기예시 01</li>
+          <li>· 미리보기예시 02</li>
+          <li>· 미리보기예시 03</li>
+          <li>· 미리보기예시 04</li>
+          <li>· 미리보기예시 05</li>
+          <li>· 미리보기예시 06</li>
+          <li>· 미리보기예시 07</li>
+          <li>· 미리보기예시 08</li>
+          <li>· 미리보기예시 09</li>
+          <li>· 미리보기예시 10</li>
+          <li>· 미리보기예시 11</li>
+          <li>· 미리보기예시 12</li>
+        </ul>
+      </aside>
+
+      <div class="update-grid" id="updateGrid"></div>
+    </div>
+  </section>
 
   <script>
-    const sampleItems = [
-      { code: 'ICA-101', title: '대학교 캠퍼스 아이콘 세트 01', sub: 'University Icon', bg: '#f8fbff', accent: '#1d4ed8', badge: '2D 아이콘', icons: '📄 ✒️ ⏳ 📱' },
-      { code: 'ICA-102', title: '대학교 교육 시설 아이콘 세트 02', sub: 'Campus Building', bg: '#f8fbff', accent: '#0f172a', badge: '2D 아이콘', icons: '🏛️ 🎓 🔬 🤝' },
-      { code: 'ICA-103', title: 'JOB & RECRUITMENT 라인 아이콘 05', sub: 'Job & Recruitment', bg: '#eef6fb', accent: '#0284c7', badge: '2D 아이콘', icons: '🔍 🎯 👤 📋' },
-      { code: 'ICA-104', title: 'JOB & RECRUITMENT 라인 아이콘 04', sub: 'Job & Recruitment', bg: '#eef6fb', accent: '#0369a1', badge: '2D 아이콘', icons: '💼 🪑 📣 🏆' },
-      { code: 'ICA-105', title: 'MAP & NAVIGATION 아이콘 세트 01', sub: 'Flat Icon Set', bg: '#f2f7f4', accent: '#15803d', badge: '2D 아이콘', icons: '🍴 ➕ 🅿️ ⛽' },
-      { code: 'ICA-106', title: 'MAP & NAVIGATION 아이콘 세트 02', sub: 'Flat Icon Set', bg: '#f2f7f4', accent: '#166534', badge: '2D 아이콘', icons: '🧭 🗺️ 🌍 🛰️' },
-      { code: 'ICA-107', title: 'FACIAL IDENTIFICATION 라인 아이콘 05', sub: 'Face ID Security', bg: '#f0f7ff', accent: '#1e3a8a', badge: '2D 아이콘', icons: '🪪 🔒 💳 📱' },
-      { code: 'ICA-108', title: 'FACIAL IDENTIFICATION 라인 아이콘 02', sub: 'Face Recognition', bg: '#f0f7ff', accent: '#1e40af', badge: '2D 아이콘', icons: '😊 🔄 👤 ✅' },
-      { code: 'ICA-109', title: '3D 디자인 문구 아이콘 세트', sub: '3D Soft Purple', bg: '#faf8ff', accent: '#7c3aed', badge: '3D 아이콘', icons: '💡 🖌️ 🎨 ⭐' },
-      { code: 'ICA-110', title: '3D 툴 & 공구 아이콘 세트', sub: '3D Soft Purple', bg: '#faf8ff', accent: '#6d28d9', badge: '3D 아이콘', icons: '🔧 ⚙️ 🔨 🧰' },
-      { code: 'ICA-111', title: 'BUSINESS 라인 아이콘 세트', sub: 'Gradient Business', bg: '#f5f3ff', accent: '#4f46e5', badge: '2D 아이콘', icons: '📊 👥 💻 🗂️' },
-      { code: 'ICA-112', title: '인포메이션 픽토그램 모음', sub: 'Pictogram Black', bg: '#f9fafb', accent: '#111827', badge: '2D 아이콘', icons: '📍 📅 ✉️ 🏠' },
-      { code: 'ICA-113', title: '재난 안전 화재 경고 아이콘', sub: 'Safety Warning', bg: '#fffbeb', accent: '#dc2626', badge: '2D 아이콘', icons: '🔥 🧯 ⚠️ 🚫' },
-      { code: 'ICA-114', title: 'FINANCE 금융 핀테크 아이콘 세트', sub: 'Finance Icon Set', bg: '#f8fafc', accent: '#0284c7', badge: '2D 아이콘', icons: '💰 📈 🏦 💳' },
-      { code: 'ICA-115', title: '안내 표지판 픽토그램 세트', sub: 'Information Signs', bg: '#fef08a', accent: '#000000', badge: '2D 아이콘', icons: 'ℹ️ ♿ WC 🚻' }
-    ];
+    const cardsGrid = document.getElementById('cardsGrid');
+    const updateGrid = document.getElementById('updateGrid');
+    const searchView = document.getElementById('searchView');
+    const updateView = document.getElementById('updateView');
+    const lnbToggleBtn = document.getElementById('lnbToggleBtn');
+    const mainSidebar = document.getElementById('mainSidebar');
+    const lnbIconOpen = document.getElementById('lnbIconOpen');
+    const lnbIconClosed = document.getElementById('lnbIconClosed');
 
-    const grid = document.getElementById('cardsGrid');
-    const modal = document.getElementById('previewModal');
-
-    function renderCards(menuLabel = '아이콘', subLabel = '') {
-      grid.innerHTML = sampleItems.map((item, idx) => `
-        <article class="card" data-index="${idx}">
-          <span class="card-badge">${subLabel || item.badge}</span>
-          <div class="card-preview" style="background:${item.bg}; color:${item.accent};">
-            <div style="font-size:32px; letter-spacing:4px; margin-bottom:14px;">${item.icons}</div>
-            <div style="font-size:12px; font-weight:700; opacity:0.85;">${item.sub}</div>
-            <div style="font-size:11px; color:#6b7280; margin-top:4px;">${menuLabel}</div>
-          </div>
-          <div class="card-hover-actions">
-            <div class="card-hover-title">${item.title}</div>
-            <div class="card-hover-btns">
-              <button type="button" class="btn-mini primary">미리보기</button>
-              <button type="button" class="btn-mini">관심</button>
+    // 기본 검색결과 미리보기 카드 렌더링 (이미지 없이 미리보기만)
+    function renderSearchCards(menuLabel = '아이콘', subLabel = '') {
+      const displayLabel = subLabel || menuLabel;
+      let html = '';
+      for (let i = 1; i <= 15; i++) {
+        html += `
+          <article class="card">
+            <div class="card-preview">
+              <div class="card-preview-label">미리보기</div>
+              <div class="card-preview-sub">${displayLabel} #${String(i).padStart(2, '0')}</div>
             </div>
-          </div>
-        </article>
-      `).join('');
-
-      document.querySelectorAll('.card').forEach(card => {
-        card.addEventListener('click', () => {
-          const item = sampleItems[card.dataset.index];
-          document.getElementById('modalTitle').textContent = item.title;
-          document.getElementById('modalCode').textContent = item.code;
-          document.getElementById('modalCat').textContent = subLabel ? `${menuLabel} > ${subLabel}` : `${menuLabel} > ${item.badge}`;
-          document.getElementById('modalPreview').innerHTML = `
-            <div style="width:100%; height:100%; background:${item.bg}; color:${item.accent}; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
-              <div style="font-size:48px; letter-spacing:6px; margin-bottom:18px;">${item.icons}</div>
-              <div style="font-size:15px; font-weight:700;">${item.sub}</div>
-            </div>
-          `;
-          modal.classList.add('open');
-        });
-      });
+          </article>
+        `;
+      }
+      cardsGrid.innerHTML = html;
     }
 
-    // 초기 렌더링
-    renderCards('아이콘', '');
+    // 업데이트 / 큐레이션 카드 렌더링 (카테고리 이름: 미리보기예시)
+    function renderUpdateCards(label = '미리보기예시') {
+      let html = '';
+      for (let i = 1; i <= 10; i++) {
+        html += `
+          <article class="update-card">
+            <div class="update-thumb">미리보기</div>
+            <div class="update-meta">
+              <div>
+                <div class="update-name">${label} ${String(i).padStart(2, '0')}</div>
+                <div class="update-sub">[12/28] 미리보기예시 (${i + 2}컷)</div>
+              </div>
+              <button type="button" class="copy-icon-btn" title="복사">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }
+      updateGrid.innerHTML = html;
+    }
 
-    // GNB 메뉴 / 드롭다운 클릭 시 하단 본문 타이틀 및 카드 업데이트
+    renderSearchCards('아이콘', '');
+    renderUpdateCards('미리보기예시');
+
+    // GNB 클릭 시 화면 전환
     document.querySelectorAll('.gnb-link, .gnb-dropdown a').forEach(el => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
         const menu = el.dataset.menu || '아이콘';
         const sub = el.dataset.sub || '';
+        const view = el.dataset.view || 'search';
 
         document.querySelectorAll('.gnb-item').forEach(li => li.classList.remove('active'));
         const parentItem = el.closest('.gnb-item');
         if (parentItem) parentItem.classList.add('active');
 
-        const displayTarget = sub || menu;
-        document.getElementById('resultTitle').innerHTML = `[${menu}] 검색결과 <span>${displayTarget}</span>`;
-        document.getElementById('sidebarCategoryTitle').textContent = `⌄ ${menu}`;
-        const select = document.getElementById('headerCategorySelect');
-        if ([...select.options].some(o => o.value === menu)) select.value = menu;
-
-        renderCards(menu, sub);
+        if (view === 'update') {
+          searchView.style.display = 'none';
+          lnbToggleBtn.style.display = 'none';
+          updateView.style.display = 'block';
+          document.getElementById('updatePageTitle').textContent = sub || '업데이트';
+          renderUpdateCards('미리보기예시');
+        } else {
+          updateView.style.display = 'none';
+          searchView.style.display = 'flex';
+          lnbToggleBtn.style.display = 'flex';
+          const displayTarget = sub || menu;
+          document.getElementById('resultTitle').innerHTML = `[${menu}] 검색결과 <span>${displayTarget}</span>`;
+          document.getElementById('sidebarCategoryTitle').textContent = `⌄ ${menu}`;
+          renderSearchCards(menu, sub);
+        }
       });
+    });
+
+    // LNB 플로팅 토글 버튼 동작
+    lnbToggleBtn.addEventListener('click', () => {
+      const isCollapsed = mainSidebar.classList.toggle('collapsed');
+      lnbToggleBtn.classList.toggle('collapsed', isCollapsed);
+      lnbIconOpen.style.display = isCollapsed ? 'none' : 'block';
+      lnbIconClosed.style.display = isCollapsed ? 'block' : 'none';
     });
 
     // 그리드 열 수 전환 (3 / 4 / 5)
@@ -1137,14 +1320,16 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('.grid-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        grid.className = `cards-grid cols-${btn.dataset.cols}`;
+        cardsGrid.className = `cards-grid cols-${btn.dataset.cols}`;
       });
     });
 
-    // 모달 닫기
-    document.getElementById('modalCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
+    // 월 선택 버튼 활성화
+    document.querySelectorAll('.month-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
     });
   </script>
 </body>
