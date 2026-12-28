@@ -236,18 +236,19 @@
       line-height: 1;
     }
 
+    /* 4. GNB 하단 분류 팝업 가로 사이즈 축소 */
     .gnb-dropdown {
       display: none;
       position: absolute;
       top: calc(100% + 1px);
       left: 50%;
       transform: translateX(-50%);
-      min-width: 140px;
+      min-width: 106px;
       background-color: #fff;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-      padding: 8px 0;
+      padding: 6px 0;
       z-index: 200;
       text-align: center;
     }
@@ -258,8 +259,8 @@
 
     .gnb-dropdown li a {
       display: block;
-      padding: 9px 16px;
-      font-size: 13.5px;
+      padding: 8px 10px;
+      font-size: 12.5px;
       font-weight: 500;
       color: #4b5563;
       white-space: nowrap;
@@ -273,11 +274,120 @@
       font-weight: 600;
     }
 
-    /* ==================== 메인 레이아웃 ==================== */
+    /* ==================== 2. 본 메인 페이지 뷰 ==================== */
+    .home-view {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .hero-banner {
+      width: 100%;
+      height: 300px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #4b7cf3;
+      background: #eff4ff;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .keyword-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .keyword-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      font-size: 12.5px;
+      color: #475569;
+      transition: all 0.15s;
+    }
+
+    .keyword-chip:hover {
+      border-color: #4b7cf3;
+      color: #4b7cf3;
+      background: #eff4ff;
+    }
+
+    .home-section {
+      margin-bottom: 48px;
+    }
+
+    .home-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .home-section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111;
+    }
+
+    .home-more-btn {
+      font-size: 13px;
+      color: #64748b;
+      background: none;
+      border: none;
+    }
+
+    .home-more-btn:hover {
+      color: #4b7cf3;
+    }
+
+    .home-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .home-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    /* ==================== 검색결과 레이아웃 ==================== */
     .main-layout {
+      display: none;
       max-width: 1600px;
       margin: 0 auto;
-      display: flex;
       min-height: calc(100vh - 137px);
       position: relative;
     }
@@ -409,7 +519,6 @@
       color: #4b7cf3;
     }
 
-    /* 우측 콘텐츠 영역 */
     .content-area {
       flex: 1;
       padding: 26px 28px 60px;
@@ -423,7 +532,6 @@
       margin-bottom: 18px;
     }
 
-    /* 2. 제목 옆으로 이동한 LNB 토글 버튼 */
     .lnb-toggle-btn {
       width: 30px;
       height: 30px;
@@ -436,7 +544,6 @@
       justify-content: center;
       flex-shrink: 0;
       box-shadow: 0 2px 6px rgba(91, 132, 232, 0.25);
-      transition: background-color 0.15s, transform 0.15s;
     }
 
     .lnb-toggle-btn:hover {
@@ -459,7 +566,6 @@
       margin-left: 2px;
     }
 
-    /* 필터 & 정렬 툴바 */
     .toolbar {
       display: flex;
       align-items: center;
@@ -591,9 +697,9 @@
     }
 
     .card-preview-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: #64748b;
       text-transform: uppercase;
     }
@@ -854,13 +960,14 @@
     }
 
     @media (max-width: 1200px) {
-      .cards-grid.cols-5, .update-grid { grid-template-columns: repeat(4, 1fr); }
+      .cards-grid.cols-5, .update-grid, .home-grid-5 { grid-template-columns: repeat(4, 1fr); }
+      .home-grid-4 { grid-template-columns: repeat(2, 1fr); }
       .curating-box { width: 100%; }
     }
 
     @media (max-width: 960px) {
       .sidebar, .update-week-sidebar, .lnb-toggle-btn { display: none; }
-      .cards-grid.cols-5, .cards-grid.cols-4, .update-grid { grid-template-columns: repeat(3, 1fr); }
+      .cards-grid.cols-5, .cards-grid.cols-4, .update-grid, .home-grid-5 { grid-template-columns: repeat(3, 1fr); }
       .gnb-list { gap: 18px; }
     }
   </style>
@@ -871,7 +978,8 @@
   <header class="header">
     <div class="header-inner">
       <div class="header-top">
-        <a href="https://www.iclickart.co.kr/" class="logo-link" title="아이클릭아트 메인으로 이동">
+        <!-- 3. 로고 클릭 시 https://online234.github.io/GNB/ 이동 -->
+        <a href="https://online234.github.io/GNB/" class="logo-link" title="메인페이지로 이동">
           <img src="https://www.iclickart.co.kr/resource/images/main/renewal/2024/logo.png" alt="iclickart" />
         </a>
 
@@ -879,7 +987,7 @@
           <select class="search-select" id="headerCategorySelect" aria-label="카테고리 선택">
             <option value="통합검색">통합검색</option>
             <option value="일러스트">일러스트</option>
-            <option value="아이콘" selected>아이콘</option>
+            <option value="아이콘">아이콘</option>
             <option value="포토">포토</option>
             <option value="그래픽">그래픽</option>
             <option value="템플릿">템플릿</option>
@@ -928,7 +1036,7 @@
             </ul>
           </li>
 
-          <li class="gnb-item active">
+          <li class="gnb-item">
             <a href="#" class="gnb-link" data-menu="아이콘" data-view="search">아이콘</a>
             <ul class="gnb-dropdown">
               <li><a href="#" data-menu="아이콘" data-sub="2D 아이콘" data-view="search">2D 아이콘</a></li>
@@ -1000,6 +1108,41 @@
     </div>
   </header>
 
+  <!-- ==================== 0) 본 메인 페이지 뷰 ==================== -->
+  <main class="home-view" id="homeView">
+    <section class="hero-banner">
+      <span class="hero-badge">MAIN BANNER SAMPLE</span>
+      <h1 class="hero-title">아이클릭아트 메인 페이지 개편 예시</h1>
+      <p class="hero-desc">상단 GNB 메뉴를 클릭하면 각 카테고리 검색결과 또는 업데이트 화면으로 전환됩니다.</p>
+    </section>
+
+    <div class="keyword-row">
+      <button type="button" class="keyword-chip">#설날</button>
+      <button type="button" class="keyword-chip">#배너</button>
+      <button type="button" class="keyword-chip">#3D아이콘</button>
+      <button type="button" class="keyword-chip">#PPT템플릿</button>
+      <button type="button" class="keyword-chip">#AI일러스트</button>
+      <button type="button" class="keyword-chip">#비즈니스</button>
+      <button type="button" class="keyword-chip">#모션그래픽</button>
+    </div>
+
+    <section class="home-section">
+      <div class="home-section-head">
+        <h2 class="home-section-title">이번 주 추천 큐레이션</h2>
+        <button type="button" class="home-more-btn" id="goUpdateBtn">더보기 ›</button>
+      </div>
+      <div class="home-grid-4" id="homeCurationGrid"></div>
+    </section>
+
+    <section class="home-section">
+      <div class="home-section-head">
+        <h2 class="home-section-title">인기 콘텐츠</h2>
+        <button type="button" class="home-more-btn" id="goSearchBtn">전체보기 ›</button>
+      </div>
+      <div class="home-grid-5" id="homePopularGrid"></div>
+    </section>
+  </main>
+
   <!-- ==================== 1) 기본 검색결과 뷰 ==================== -->
   <div class="main-layout" id="searchView">
     <aside class="sidebar" id="mainSidebar">
@@ -1065,7 +1208,6 @@
 
     <main class="content-area">
       <div class="result-header">
-        <!-- 2. 기존 X 버튼 위치로 이동한 파란색 LNB 토글 아이콘 -->
         <button type="button" class="lnb-toggle-btn" id="lnbToggleBtn" title="사이드바 접기/펼치기" aria-label="사이드바 토글">
           <svg id="lnbIconOpen" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="16" rx="3"></rect>
@@ -1205,71 +1347,94 @@
   </section>
 
   <script>
-    const cardsGrid = document.getElementById('cardsGrid');
-    const updateGrid = document.getElementById('updateGrid');
+    const homeView = document.getElementById('homeView');
     const searchView = document.getElementById('searchView');
     const updateView = document.getElementById('updateView');
+    const cardsGrid = document.getElementById('cardsGrid');
+    const updateGrid = document.getElementById('updateGrid');
+    const homeCurationGrid = document.getElementById('homeCurationGrid');
+    const homePopularGrid = document.getElementById('homePopularGrid');
     const lnbToggleBtn = document.getElementById('lnbToggleBtn');
     const mainSidebar = document.getElementById('mainSidebar');
     const lnbIconOpen = document.getElementById('lnbIconOpen');
     const lnbIconClosed = document.getElementById('lnbIconClosed');
 
     const imgIconSvg = `
-      <svg class="placeholder-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
         <circle cx="8.5" cy="8.5" r="1.5"></circle>
         <polyline points="21 15 16 10 5 21"></polyline>
       </svg>
     `;
 
-    // 기본 검색결과 카드 렌더링
+    function makeCardHtml(label, index) {
+      return `
+        <article class="card">
+          <div class="card-preview">
+            ${imgIconSvg}
+            <div class="card-preview-label">CONTENT SAMPLE</div>
+            <div class="card-preview-sub">${label} · ${String(index).padStart(2, '0')}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    // 메인 페이지 카드 렌더링
+    homeCurationGrid.innerHTML = Array.from({ length: 4 }, (_, i) => makeCardHtml('CURATION', i + 1)).join('');
+    homePopularGrid.innerHTML = Array.from({ length: 10 }, (_, i) => makeCardHtml('POPULAR', i + 1)).join('');
+
+    // 검색결과 카드 렌더링
     function renderSearchCards(menuLabel = '아이콘', subLabel = '') {
       const displayLabel = subLabel || menuLabel;
-      let html = '';
-      for (let i = 1; i <= 15; i++) {
-        html += `
-          <article class="card">
-            <div class="card-preview">
-              ${imgIconSvg}
-              <div class="card-preview-label">SAMPLE IMAGE</div>
-              <div class="card-preview-sub">${displayLabel} · ${String(i).padStart(2, '0')}</div>
-            </div>
-          </article>
-        `;
-      }
-      cardsGrid.innerHTML = html;
+      cardsGrid.innerHTML = Array.from({ length: 15 }, (_, i) => makeCardHtml(displayLabel, i + 1)).join('');
     }
 
     // 업데이트 / 큐레이션 카드 렌더링
     function renderUpdateCards(label = '샘플 콘텐츠') {
-      let html = '';
-      for (let i = 1; i <= 10; i++) {
-        html += `
-          <article class="update-card">
-            <div class="update-thumb">
-              ${imgIconSvg}
-              <span style="font-size:11px; font-weight:600; letter-spacing:0.08em; color:#64748b;">SAMPLE IMAGE</span>
+      updateGrid.innerHTML = Array.from({ length: 10 }, (_, i) => `
+        <article class="update-card">
+          <div class="update-thumb">
+            ${imgIconSvg}
+            <span style="font-size:10.5px; font-weight:600; letter-spacing:0.1em; color:#64748b;">CONTENT SAMPLE</span>
+          </div>
+          <div class="update-meta">
+            <div>
+              <div class="update-name">${label} ${String(i + 1).padStart(2, '0')}</div>
+              <div class="update-sub">[12/28] 예시 카테고리 (${i + 3}컷)</div>
             </div>
-            <div class="update-meta">
-              <div>
-                <div class="update-name">${label} ${String(i).padStart(2, '0')}</div>
-                <div class="update-sub">[12/28] 예시 카테고리 (${i + 2}컷)</div>
-              </div>
-              <button type="button" class="copy-icon-btn" title="복사">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-              </button>
-            </div>
-          </article>
-        `;
-      }
-      updateGrid.innerHTML = html;
+            <button type="button" class="copy-icon-btn" title="복사">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
     }
 
     renderSearchCards('아이콘', '');
     renderUpdateCards('샘플 콘텐츠');
+
+    function showView(view, menu = '아이콘', sub = '') {
+      homeView.style.display = 'none';
+      searchView.style.display = 'none';
+      updateView.style.display = 'none';
+
+      if (view === 'update') {
+        updateView.style.display = 'block';
+        document.getElementById('updatePageTitle').textContent = sub || '업데이트';
+        renderUpdateCards('샘플 콘텐츠');
+      } else if (view === 'search') {
+        searchView.style.display = 'flex';
+        const displayTarget = sub || menu;
+        document.getElementById('resultTitle').innerHTML = `[${menu}] 검색결과 <span>${displayTarget}</span>`;
+        document.getElementById('sidebarCategoryTitle').textContent = `⌄ ${menu}`;
+        renderSearchCards(menu, sub);
+      } else {
+        homeView.style.display = 'block';
+      }
+    }
 
     // GNB 클릭 시 화면 전환
     document.querySelectorAll('.gnb-link, .gnb-dropdown a').forEach(el => {
@@ -1283,21 +1448,13 @@
         const parentItem = el.closest('.gnb-item');
         if (parentItem) parentItem.classList.add('active');
 
-        if (view === 'update') {
-          searchView.style.display = 'none';
-          updateView.style.display = 'block';
-          document.getElementById('updatePageTitle').textContent = sub || '업데이트';
-          renderUpdateCards('샘플 콘텐츠');
-        } else {
-          updateView.style.display = 'none';
-          searchView.style.display = 'flex';
-          const displayTarget = sub || menu;
-          document.getElementById('resultTitle').innerHTML = `[${menu}] 검색결과 <span>${displayTarget}</span>`;
-          document.getElementById('sidebarCategoryTitle').textContent = `⌄ ${menu}`;
-          renderSearchCards(menu, sub);
-        }
+        showView(view, menu, sub);
       });
     });
+
+    // 메인 페이지 더보기 / 전체보기 버튼 연결
+    document.getElementById('goUpdateBtn').addEventListener('click', () => showView('update', '업데이트', '큐레이션'));
+    document.getElementById('goSearchBtn').addEventListener('click', () => showView('search', '아이콘', ''));
 
     // LNB 토글 버튼 동작
     lnbToggleBtn.addEventListener('click', () => {
