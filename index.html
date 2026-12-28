@@ -47,12 +47,15 @@
       padding: 0 24px;
     }
 
+    /* 로고 및 로그인 영역을 가운데 쪽으로 모음 */
     .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       height: 86px;
-      gap: 24px;
+      gap: 32px;
     }
 
     .logo-link {
@@ -69,7 +72,7 @@
 
     .search-bar {
       flex: 1;
-      max-width: 680px;
+      max-width: 620px;
       height: 46px;
       border: 1.5px solid #222;
       border-radius: 999px;
@@ -77,7 +80,7 @@
       align-items: center;
       padding: 0 18px 0 22px;
       background: #fff;
-      margin-top: 12px;
+      margin-top: 6px;
     }
 
     .search-select {
@@ -133,6 +136,7 @@
     .util-link {
       color: #333;
       position: relative;
+      white-space: nowrap;
     }
 
     .util-link.has-dot::after {
@@ -159,6 +163,7 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
+      white-space: nowrap;
       transition: background-color 0.2s;
     }
 
@@ -242,7 +247,7 @@
       top: calc(100% + 1px);
       left: 50%;
       transform: translateX(-50%);
-      min-width: 106px;
+      min-width: 120px;
       background-color: #fff;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
@@ -258,7 +263,7 @@
 
     .gnb-dropdown li a {
       display: block;
-      padding: 8px 10px;
+      padding: 8px 12px;
       font-size: 12.5px;
       font-weight: 500;
       color: #4b5563;
@@ -289,6 +294,7 @@
       padding: 16px;
       text-align: center;
       transition: background-color 0.15s, border-color 0.15s;
+      user-select: none;
     }
 
     .sample-box:hover {
@@ -309,25 +315,76 @@
       color: #94a3b8;
     }
 
-    /* ==================== 0) 본 메인 페이지 뷰 (첨부 레이아웃 동일) ==================== */
+    /* ==================== 0) 본 메인 페이지 뷰 ==================== */
     .home-view {
       max-width: 1440px;
       margin: 0 auto;
       padding: 24px 24px 80px;
     }
 
-    /* 상단 3단 히어로 배너 */
-    .home-hero-grid {
+    /* 상단 3단 히어로 배너 슬라이더 */
+    .hero-carousel-wrap {
+      position: relative;
+      margin-bottom: 24px;
+      overflow: hidden;
+      border-radius: 16px;
+      cursor: grab;
+    }
+
+    .hero-carousel-wrap:active {
+      cursor: grabbing;
+    }
+
+    .hero-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: transform;
+    }
+
+    .hero-slide-page {
+      min-width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 24px;
     }
 
     .home-hero-card {
       height: 300px;
       border-radius: 16px;
-      cursor: pointer;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.92);
+      color: #334155;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      z-index: 10;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .carousel-arrow:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    .hero-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
     }
 
     /* 라이선스 가격 비교 바 */
@@ -399,6 +456,13 @@
       margin-bottom: 46px;
     }
 
+    .home-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
     .home-section-title {
       font-size: 20px;
       font-weight: 800;
@@ -406,8 +470,28 @@
       margin-bottom: 16px;
     }
 
-    /* 신규 업데이트 벤토 그리드 */
-    .new-update-grid {
+    .home-section-head .home-section-title {
+      margin-bottom: 0;
+    }
+
+    /* 신규 업데이트 벤토 그리드 슬라이더 */
+    .new-update-carousel {
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+    }
+
+    .new-update-carousel:active {
+      cursor: grabbing;
+    }
+
+    .new-update-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .new-update-page {
+      min-width: 100%;
       display: grid;
       grid-template-columns: 1.15fr 1fr 1fr;
       grid-template-rows: repeat(2, 162px);
@@ -421,19 +505,40 @@
     .dots-indicator {
       display: flex;
       justify-content: center;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       margin-top: 16px;
     }
 
     .dot-bar {
       width: 24px;
-      height: 3px;
+      height: 4px;
       border-radius: 999px;
       background: #e2e8f0;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, width 0.2s;
     }
 
     .dot-bar.active {
       background: #334155;
+      width: 34px;
+    }
+
+    .next-page-btn {
+      padding: 5px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      transition: background 0.15s;
+    }
+
+    .next-page-btn:hover {
+      background: #f1f5f9;
     }
 
     /* 추천 콘텐츠 & 베스트 테마 2단 */
@@ -607,6 +712,7 @@
     .check-count { font-size: 12px; color: #9ca3af; }
     .check-item.active .check-count { color: #4b7cf3; }
 
+    /* 통합된 단일 카테고리 탭 */
     .pill-tabs {
       display: flex;
       background: #f3f4f6;
@@ -616,17 +722,15 @@
     }
 
     .pill-tab {
-      flex: 1;
+      width: 100%;
       border: none;
-      background: transparent;
-      padding: 6px 0;
+      background: #222;
+      color: #fff;
+      padding: 7px 0;
       font-size: 12px;
       font-weight: 600;
-      color: #6b7280;
       border-radius: 999px;
     }
-
-    .pill-tab.active { background: #222; color: #fff; }
 
     .cat-list {
       display: flex;
@@ -766,7 +870,7 @@
     @media (max-width: 1100px) {
       .license-table { grid-template-columns: repeat(3, 1fr); }
       .benefit-strip { grid-template-columns: repeat(2, 1fr); }
-      .new-update-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .new-update-page { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
       .new-update-tall { grid-row: auto; }
       .rec-best-grid { grid-template-columns: 1fr; }
       .free-grid { grid-template-columns: repeat(3, 1fr); }
@@ -774,7 +878,7 @@
 
     @media (max-width: 960px) {
       .sidebar, .update-week-sidebar, .lnb-toggle-btn { display: none; }
-      .home-hero-grid { grid-template-columns: 1fr; }
+      .hero-slide-page { grid-template-columns: 1fr; }
       .cards-grid.cols-5, .cards-grid.cols-4, .update-grid { grid-template-columns: repeat(3, 1fr); }
       .gnb-list { gap: 18px; }
     }
@@ -786,7 +890,7 @@
   <header class="header">
     <div class="header-inner">
       <div class="header-top">
-        <a href="https://online234.github.io/GNB/" class="logo-link" title="메인페이지로 이동">
+        <a href="#" class="logo-link" id="logoHomeBtn" title="메인페이지로 이동">
           <img src="https://www.iclickart.co.kr/resource/images/main/renewal/2024/logo.png" alt="iclickart" />
         </a>
 
@@ -909,10 +1013,23 @@
 
           <li class="gnb-item">
             <a href="#" class="gnb-link" data-menu="무료콘텐츠" data-view="search">무료콘텐츠</a>
+            <ul class="gnb-dropdown">
+              <li><a href="#" data-menu="무료콘텐츠" data-sub="무료이미지" data-view="search">무료이미지</a></li>
+              <li><a href="#" data-menu="무료콘텐츠" data-sub="무료ppt" data-view="search">무료ppt</a></li>
+              <li><a href="#" data-menu="무료콘텐츠" data-sub="무료폰트" data-view="search">무료폰트</a></li>
+              <li><a href="#" data-menu="무료콘텐츠" data-sub="월페이퍼" data-view="search">월페이퍼</a></li>
+              <li><a href="#" data-menu="무료콘텐츠" data-sub="한국관광공사" data-view="search">한국관광공사</a></li>
+            </ul>
           </li>
 
           <li class="gnb-item">
             <a href="#" class="gnb-link" data-menu="콘텐츠서비스" data-view="search">콘텐츠서비스</a>
+            <ul class="gnb-dropdown">
+              <li><a href="#" data-menu="콘텐츠서비스" data-sub="의료성형뷰티" data-view="search">의료성형뷰티</a></li>
+              <li><a href="#" data-menu="콘텐츠서비스" data-sub="스쿨팩콘텐츠" data-view="search">스쿨팩콘텐츠</a></li>
+              <li><a href="#" data-menu="콘텐츠서비스" data-sub="기독교콘텐츠" data-view="search">기독교콘텐츠</a></li>
+              <li><a href="#" data-menu="콘텐츠서비스" data-sub="폰트서비스" data-view="search">폰트서비스</a></li>
+            </ul>
           </li>
         </ul>
       </nav>
@@ -921,28 +1038,90 @@
 
   <!-- ==================== 0) 본 메인 페이지 뷰 ==================== -->
   <main class="home-view" id="homeView">
-    <!-- 상단 3단 히어로 배너 -->
-    <section class="home-hero-grid">
-      <div class="home-hero-card">
-        <div class="sample-box">
-          <span class="sample-tag">TEMPLATE BANNER</span>
-          <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 01</strong>
-          <span class="sample-sub">HERO SLIDE PREVIEW</span>
+    <!-- 상단 3단 히어로 배너 슬라이더 (자동 이동 + 마우스 드래그 + 화살표) -->
+    <section style="margin-bottom: 24px;">
+      <div class="hero-carousel-wrap" id="heroCarouselWrap">
+        <button type="button" class="carousel-arrow prev" id="heroPrevBtn" aria-label="이전 배너">‹</button>
+        <div class="hero-track" id="heroTrack">
+          <!-- 페이지 1 -->
+          <div class="hero-slide-page">
+            <div class="home-hero-card">
+              <div class="sample-box">
+                <span class="sample-tag">TEMPLATE BANNER</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 01</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span>
+              </div>
+            </div>
+            <div class="home-hero-card">
+              <div class="sample-box">
+                <span class="sample-tag">EDITORIAL BANNER</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 02</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span>
+              </div>
+            </div>
+            <div class="home-hero-card">
+              <div class="sample-box">
+                <span class="sample-tag">ILLUSTRATION BANNER</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 03</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (1/3)</span>
+              </div>
+            </div>
+          </div>
+          <!-- 페이지 2 -->
+          <div class="hero-slide-page">
+            <div class="home-hero-card">
+              <div class="sample-box" style="background:#f0f7ff;">
+                <span class="sample-tag">AI CONTENTS</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 04</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span>
+              </div>
+            </div>
+            <div class="home-hero-card">
+              <div class="sample-box" style="background:#f0f7ff;">
+                <span class="sample-tag">MOTION VIDEO</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 05</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span>
+              </div>
+            </div>
+            <div class="home-hero-card">
+              <div class="sample-box" style="background:#f0f7ff;">
+                <span class="sample-tag">FONT PACKAGE</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 06</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (2/3)</span>
+              </div>
+            </div>
+          </div>
+          <!-- 페이지 3 -->
+          <div class="hero-slide-page">
+            <div class="home-hero-card">
+              <div class="sample-box" style="background:#fef6f8;">
+                <span class="sample-tag">SEASON SPECIAL</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 07</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span>
+              </div>
+            </div>
+            <div class="home-hero-card">
+              <div class="sample-box" style="background:#fef6f8;">
+                <span class="sample-tag">CHARACTER SET</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 08</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span>
+              </div>
+            </div>
+            <div class="home-hero-card">
+              <div class="sample-box" style="background:#fef6f8;">
+                <span class="sample-tag">3D ICON PACK</span>
+                <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 09</strong>
+                <span class="sample-sub">HERO SLIDE PREVIEW (3/3)</span>
+              </div>
+            </div>
+          </div>
         </div>
+        <button type="button" class="carousel-arrow next" id="heroNextBtn" aria-label="다음 배너">›</button>
       </div>
-      <div class="home-hero-card">
-        <div class="sample-box">
-          <span class="sample-tag">EDITORIAL BANNER</span>
-          <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 02</strong>
-          <span class="sample-sub">HERO SLIDE PREVIEW</span>
-        </div>
-      </div>
-      <div class="home-hero-card">
-        <div class="sample-box">
-          <span class="sample-tag">ILLUSTRATION BANNER</span>
-          <strong style="font-size:18px; color:#1e293b;">메인 프로모션 예시 03</strong>
-          <span class="sample-sub">HERO SLIDE PREVIEW</span>
-        </div>
+      <div class="hero-dots" id="heroDots">
+        <button type="button" class="dot-bar active" data-slide="0" aria-label="배너 1"></button>
+        <button type="button" class="dot-bar" data-slide="1" aria-label="배너 2"></button>
+        <button type="button" class="dot-bar" data-slide="2" aria-label="배너 3"></button>
       </div>
     </section>
 
@@ -969,15 +1148,20 @@
       <div class="benefit-item">외주·용역 패키지</div>
     </div>
 
-    <!-- 신규 업데이트 -->
+    <!-- 신규 업데이트 (자동 이동 + 다음장 클릭 + 드래그 지원) -->
     <section class="home-section">
-      <h2 class="home-section-title">신규 업데이트</h2>
-      <div class="new-update-grid" id="newUpdateGrid"></div>
-      <div class="dots-indicator">
-        <span class="dot-bar"></span>
-        <span class="dot-bar"></span>
-        <span class="dot-bar active"></span>
-        <span class="dot-bar"></span>
+      <div class="home-section-head">
+        <h2 class="home-section-title">신규 업데이트</h2>
+        <button type="button" class="next-page-btn" id="updateNextBtn">다음장 보기 ›</button>
+      </div>
+      <div class="new-update-carousel" id="newUpdateCarousel">
+        <div class="new-update-track" id="newUpdateTrack"></div>
+      </div>
+      <div class="dots-indicator" id="newUpdateDots">
+        <button type="button" class="dot-bar active" data-slide="0" aria-label="업데이트 1"></button>
+        <button type="button" class="dot-bar" data-slide="1" aria-label="업데이트 2"></button>
+        <button type="button" class="dot-bar" data-slide="2" aria-label="업데이트 3"></button>
+        <button type="button" class="dot-bar" data-slide="3" aria-label="업데이트 4"></button>
       </div>
     </section>
 
@@ -1019,7 +1203,7 @@
         <button type="button" class="free-tab active" data-tab="주간무료이미지">주간무료이미지</button>
         <button type="button" class="free-tab" data-tab="무료PPT">무료PPT</button>
         <button type="button" class="free-tab" data-tab="무료폰트">무료폰트</button>
-        <button type="button" class="free-tab" data-tab="웹메이커">웹메이커</button>
+        <button type="button" class="free-tab" data-tab="월페이퍼">월페이퍼</button>
         <button type="button" class="free-tab" data-tab="한국관광공사">한국관광공사</button>
       </div>
       <div class="free-grid" id="freeGrid"></div>
@@ -1030,11 +1214,11 @@
   <div class="main-layout" id="searchView">
     <aside class="sidebar" id="mainSidebar">
       <div class="sidebar-section">
-        <div class="sidebar-heading">⌄ 콘텐츠 검색 결과</div>
+        <div class="sidebar-heading">콘텐츠 검색 결과</div>
         <div class="check-list">
-          <div class="check-item active"><label><input type="checkbox" checked /> 모든 콘텐츠</label><span class="check-count">21,848</span></div>
+          <div class="check-item active"><label><input type="checkbox" checked /> 모든 콘텐츠</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 일러스트</label><span class="check-count">0</span></div>
-          <div class="check-item"><label><input type="checkbox" /> 아이콘</label><span class="check-count">21,848</span></div>
+          <div class="check-item"><label><input type="checkbox" /> 아이콘</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 포토</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 그래픽</label><span class="check-count">0</span></div>
           <div class="check-item"><label><input type="checkbox" /> 템플릿</label><span class="check-count">0</span></div>
@@ -1044,23 +1228,24 @@
       </div>
 
       <div class="sidebar-section">
-        <div class="sidebar-heading" id="sidebarCategoryTitle">⌄ 아이콘</div>
+        <div class="sidebar-heading" id="sidebarCategoryTitle">아이콘</div>
+        <!-- '카테고리' 단일 탭으로 통합 -->
         <div class="pill-tabs">
           <button type="button" class="pill-tab active">카테고리</button>
-          <button type="button" class="pill-tab">업데이트</button>
         </div>
+        <!-- 하단 카테고리 전부 '미리보기'로 변경 -->
         <div class="cat-list">
-          <button type="button" class="cat-btn"><span>디자인별</span><span>⌄</span></button>
-          <button type="button" class="cat-btn"><span>교육</span><span>⌄</span></button>
-          <button type="button" class="cat-btn"><span>한국전통</span></button>
-          <button type="button" class="cat-btn"><span>비즈니스</span></button>
-          <button type="button" class="cat-btn"><span>기호</span></button>
-          <button type="button" class="cat-btn"><span>과학</span><span>⌄</span></button>
-          <button type="button" class="cat-btn"><span>의학</span></button>
-          <button type="button" class="cat-btn"><span>뷰티</span></button>
-          <button type="button" class="cat-btn"><span>건강</span></button>
-          <button type="button" class="cat-btn"><span>건축물</span><span>⌄</span></button>
-          <button type="button" class="cat-btn"><span>교통</span><span>⌄</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
+          <button type="button" class="cat-btn"><span>미리보기</span><span>⌄</span></button>
         </div>
       </div>
     </aside>
@@ -1081,7 +1266,7 @@
         </button>
 
         <h1 class="result-title" id="resultTitle">[아이콘] 검색결과 <span>아이콘</span></h1>
-        <span class="result-count">(총 21,848컷)</span>
+        <span class="result-count">(총 0컷)</span>
       </div>
 
       <div class="toolbar">
@@ -1103,7 +1288,7 @@
           <div class="pagination-mini">
             <button type="button" class="page-arrow">‹</button>
             <input type="text" class="page-input" value="1" aria-label="페이지 번호" />
-            <span>/ 437</span>
+            <span>/ 1</span>
             <button type="button" class="page-arrow">›</button>
           </div>
         </div>
@@ -1188,15 +1373,117 @@
       `;
     }
 
-    // 메인 페이지 섹션 렌더링
-    document.getElementById('newUpdateGrid').innerHTML = `
-      <div class="new-update-tall">${sampleBoxHtml('NEW UPDATE 01', 'FEATURED SET')}</div>
-      <div>${sampleBoxHtml('NEW UPDATE 02', 'KOREA / LINE')}</div>
-      <div>${sampleBoxHtml('NEW UPDATE 03', 'PROMO / 3D')}</div>
-      <div>${sampleBoxHtml('NEW UPDATE 04', 'LIVING / OBJECT')}</div>
-      <div>${sampleBoxHtml('NEW UPDATE 05', 'ILLUSTRATION')}</div>
-    `;
+    /* ==================== 공용 슬라이더 생성 함수 (자동 이동 + 마우스 드래그) ==================== */
+    function initCarousel({ wrapEl, trackEl, dotsContainer, totalSlides, intervalMs = 4000, prevBtn, nextBtn }) {
+      let current = 0;
+      let timer = null;
+      let isDragging = false;
+      let startX = 0;
+      let diffX = 0;
 
+      const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.dot-bar')) : [];
+
+      function updateUI() {
+        trackEl.style.transition = 'transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        trackEl.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      function goTo(index) {
+        current = (index + totalSlides) % totalSlides;
+        updateUI();
+      }
+
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(() => goTo(current + 1), intervalMs);
+      }
+
+      function stopAuto() {
+        if (timer) clearInterval(timer);
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); startAuto(); });
+      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); startAuto(); });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          goTo(idx);
+          startAuto();
+        });
+      });
+
+      // 마우스 드래그(스와이프) 지원
+      wrapEl.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        diffX = 0;
+        stopAuto();
+        trackEl.style.transition = 'none';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        diffX = e.clientX - startX;
+        const offsetPercent = (diffX / wrapEl.offsetWidth) * 100;
+        trackEl.style.transform = `translateX(calc(-${current * 100}% + ${offsetPercent}%))`;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (diffX < -60) goTo(current + 1);
+        else if (diffX > 60) goTo(current - 1);
+        else updateUI();
+        startAuto();
+      });
+
+      // 호버 시 일시정지
+      wrapEl.addEventListener('mouseenter', stopAuto);
+      wrapEl.addEventListener('mouseleave', () => { if (!isDragging) startAuto(); });
+
+      updateUI();
+      startAuto();
+    }
+
+    // 1) 신규 업데이트 슬라이드 페이지 4개 생성
+    const updatePagesData = [
+      ['NEW UPDATE 01', 'NEW UPDATE 02', 'NEW UPDATE 03', 'NEW UPDATE 04', 'NEW UPDATE 05'],
+      ['NEW UPDATE 06', 'NEW UPDATE 07', 'NEW UPDATE 08', 'NEW UPDATE 09', 'NEW UPDATE 10'],
+      ['NEW UPDATE 11', 'NEW UPDATE 12', 'NEW UPDATE 13', 'NEW UPDATE 14', 'NEW UPDATE 15'],
+      ['NEW UPDATE 16', 'NEW UPDATE 17', 'NEW UPDATE 18', 'NEW UPDATE 19', 'NEW UPDATE 20']
+    ];
+    document.getElementById('newUpdateTrack').innerHTML = updatePagesData.map((items, pIdx) => `
+      <div class="new-update-page">
+        <div class="new-update-tall">${sampleBoxHtml(items[0], `PAGE ${pIdx + 1} · FEATURED`)}</div>
+        <div>${sampleBoxHtml(items[1], 'KOREA / LINE')}</div>
+        <div>${sampleBoxHtml(items[2], 'PROMO / 3D')}</div>
+        <div>${sampleBoxHtml(items[3], 'LIVING / OBJECT')}</div>
+        <div>${sampleBoxHtml(items[4], 'ILLUSTRATION')}</div>
+      </div>
+    `).join('');
+
+    // 슬라이더 초기화
+    initCarousel({
+      wrapEl: document.getElementById('heroCarouselWrap'),
+      trackEl: document.getElementById('heroTrack'),
+      dotsContainer: document.getElementById('heroDots'),
+      totalSlides: 3,
+      intervalMs: 4000,
+      prevBtn: document.getElementById('heroPrevBtn'),
+      nextBtn: document.getElementById('heroNextBtn')
+    });
+
+    initCarousel({
+      wrapEl: document.getElementById('newUpdateCarousel'),
+      trackEl: document.getElementById('newUpdateTrack'),
+      dotsContainer: document.getElementById('newUpdateDots'),
+      totalSlides: 4,
+      intervalMs: 4500,
+      nextBtn: document.getElementById('updateNextBtn')
+    });
+
+    // 추천 콘텐츠 / 베스트 테마 / 무료 콘텐츠 렌더링
     document.getElementById('recSubGrid').innerHTML = Array.from({ length: 3 }, (_, i) =>
       `<div class="rec-sub-card">${sampleBoxHtml('SUB ' + (i + 1))}</div>`
     ).join('');
@@ -1271,6 +1558,12 @@
         homeView.style.display = 'block';
       }
     }
+
+    document.getElementById('logoHomeBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelectorAll('.gnb-item').forEach(li => li.classList.remove('active'));
+      showView('home');
+    });
 
     document.querySelectorAll('.gnb-link, .gnb-dropdown a').forEach(el => {
       el.addEventListener('click', (e) => {
